@@ -1,7 +1,5 @@
-{ localLib, ... }:
-{
-  system.stateVersion = localLib.getInputVersionFromLock {
-    name = "nixpkgs";
-    prefix = "nixos-";
-  };
+_: {
+  # The release this machine was first installed with. Never bump it on
+  # upgrades: it pins defaults of stateful data, not the package set.
+  system.stateVersion = "26.05";
 }

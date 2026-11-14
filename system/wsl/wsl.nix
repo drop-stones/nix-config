@@ -1,7 +1,6 @@
 {
   host,
   nixos-wsl,
-  localLib,
   ...
 }:
 {
@@ -22,8 +21,6 @@
     };
   };
 
-  system.stateVersion = localLib.getInputVersionFromLock {
-    name = "nixpkgs";
-    prefix = "nixos-";
-  };
+  # Pinned on purpose; see system/nixos/system.nix.
+  system.stateVersion = "26.05";
 }
