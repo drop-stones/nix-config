@@ -34,6 +34,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # DMS greeter, split out of DankMaterialShell in 2.1.
+    # Pinned to the branch matching the `dms` stable series above.
+    dms-greeter = {
+      url = "github:duxlabs-dev/dux-greeter/stable-2.1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # secrets management
     agenix = {
       url = "github:ryantm/agenix";

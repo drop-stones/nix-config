@@ -1,12 +1,12 @@
 {
   localLib,
   host,
-  dms,
+  dms-greeter,
   ...
 }:
 {
   imports = [
-    dms.nixosModules.greeter
+    dms-greeter.nixosModules.default
     (localLib.importModules ./. { inherit host; })
   ];
 }

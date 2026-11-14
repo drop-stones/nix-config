@@ -13,7 +13,7 @@ let
   };
 in
 {
-  programs.dank-material-shell.greeter = {
+  programs.dms-greeter = {
     configFiles = [ greeterSessionFile ];
   };
 
