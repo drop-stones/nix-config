@@ -8,11 +8,10 @@ host_default := if os() == "macos" {
     "nixos"
 }
 
-# nixos-rebuild runs as root, which bypasses the nix-daemon and downloads
-# directly using root's own environment. sudo resets the environment by
-# default, so forward the ambient proxy (e.g. the corporate WSL proxy) to
-# root. No-op when these vars are unset (personal machines).
-rebuild_cmd := if os() == "macos" { "darwin-rebuild" } else { "sudo --preserve-env=http_proxy,https_proxy nixos-rebuild" }
+# nh builds as the current user (substitution goes through the nix-daemon,
+# which has its own proxy on work machines) and elevates only to activate.
+# nix-darwin has no nh module, so darwin keeps darwin-rebuild.
+switch_cmd := if os() == "macos" { "darwin-rebuild switch --flake .#" } else { "nh os switch . --hostname " }
 
 # Interactive recipe picker (default).
 _default:
@@ -26,16 +25,17 @@ setup-age-key profile="work":
 
 # Rebuild and switch system configuration.
 switch host=host_default:
-    {{rebuild_cmd}} switch --flake .#{{host}}
+    {{switch_cmd}}{{host}}
 
 # Update flake inputs. Pass an input name to update only that one.
 update input="":
     nix flake update {{input}}
 
-# Collect garbage. Default keeps the last 14 days of generations.
+# Collect garbage now (on NixOS/WSL this also runs periodically via
+# programs.nh.clean). nh keeps the last 5 generations and anything from the
+# last <days> days; darwin has no nh, so it only deletes by age.
 gc days="14":
-    sudo nix-collect-garbage --delete-older-than {{days}}d
-    nix-collect-garbage --delete-older-than {{days}}d
+    {{ if os() == "macos" { "sudo nix-collect-garbage --delete-older-than " + days + "d; and nix-collect-garbage --delete-older-than " + days + "d" } else { "nh clean all --keep 5 --keep-since " + days + "d" } }}
 
 # Format all Nix files with nixfmt.
 fmt:
