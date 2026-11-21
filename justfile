@@ -34,7 +34,7 @@ gc days="14":
 
 # Format all Nix files with nixfmt.
 fmt:
-    fd -e nix -x nixfmt
+    nix fmt
 
 # Run nix flake check.
 check:
