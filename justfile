@@ -1,17 +1,11 @@
 set shell := ["fish", "-c"]
 
-host_default := if os() == "macos" {
-    "darwin"
-} else if env("WSL_DISTRO_NAME", "") != "" {
-    if env("USER") == "work" { "nixos-wsl-work" } else { "nixos-wsl" }
-} else {
-    "nixos"
-}
-
 # nh builds as the current user (substitution goes through the nix-daemon,
 # which has its own proxy on work machines) and elevates only to activate.
-# nix-darwin has no nh module, so darwin keeps darwin-rebuild.
-switch_cmd := if os() == "macos" { "darwin-rebuild switch --flake .#" } else { "nh os switch . --hostname " }
+# It picks the nixosConfigurations entry matching the hostname (see
+# hosts/*/hostname.nix). nix-darwin has no nh module, so darwin keeps
+# darwin-rebuild.
+switch_cmd := if os() == "macos" { "darwin-rebuild switch --flake .#darwin" } else { "nh os switch ." }
 
 # Interactive recipe picker (default).
 _default:
@@ -23,9 +17,10 @@ setup-age-key profile="work":
       | sudo install -D -m 0400 -o root -g root /dev/stdin /etc/age/keys.txt
     @echo "Placed /etc/age/keys.txt for profile '{{profile}}'"
 
-# Rebuild and switch system configuration.
-switch host=host_default:
-    {{switch_cmd}}{{host}}
+# Rebuild and switch system configuration. Extra args go to the command,
+# e.g. `just switch --hostname nixos-wsl` before the hostname matches.
+switch *args:
+    {{switch_cmd}} {{args}}
 
 # Update flake inputs. Pass an input name to update only that one.
 update input="":
