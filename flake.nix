@@ -146,6 +146,9 @@
         pre-commit = preCommit.${system};
       });
 
+      # `nix fmt`: format every Nix file in the repository with nixfmt
+      formatter = forAllSystems (system: inputs.nixpkgs.legacyPackages.${system}.nixfmt-tree);
+
       devShells = forAllSystems (system: {
         default = inputs.nixpkgs.legacyPackages.${system}.mkShell {
           inherit (preCommit.${system}) shellHook;
