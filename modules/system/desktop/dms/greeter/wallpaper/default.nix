@@ -30,9 +30,8 @@ in
       ExecStart = "${pkgs.fish}/bin/fish --no-config ${greeterWallpaperScript}/bin/dms-greeter-wallpaper";
     };
     environment = {
-      MORNING_DIR = "${wallpapers}/21_9/morning";
-      AFTERNOON_DIR = "${wallpapers}/21_9/afternoon";
-      NIGHT_DIR = "${wallpapers}/21_9/night";
+      LIGHT_DIR = "${wallpapers}/21_9/light";
+      DARK_DIR = "${wallpapers}/21_9/dark";
       OUTPUT_FILE = greeterSessionFile;
     };
   };
