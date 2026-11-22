@@ -1,10 +1,10 @@
 _: {
-  # Use delta as the diff pager so lazygit matches git's diff output.
+  # Use delta as the diff renderer so lazygit matches git's diff output.
   # delta inherits the [delta] options (theme, side-by-side, ...) from gitconfig.
-  programs.lazygit.settings.git.pagers = [
+  programs.lazygit.settings.git.diffRenderers = [
     {
       colorArg = "always";
-      pager = "delta --paging=never";
+      command = "delta --paging=never";
     }
   ];
 }
