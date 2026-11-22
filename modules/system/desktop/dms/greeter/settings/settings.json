@@ -1,5 +1,7 @@
 {
   "currentThemeName": "dynamic",
   "currentThemeCategory": "dynamic",
-  "matugenScheme": "scheme-tonal-spot"
+  "matugenScheme": "scheme-tonal-spot",
+  "fontFamily": "sans-serif",
+  "monoFontFamily": "monospace"
 }
