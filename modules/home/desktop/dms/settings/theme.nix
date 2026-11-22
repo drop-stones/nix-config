@@ -4,6 +4,10 @@ _: {
     currentThemeName = "dynamic";
     currentThemeCategory = "dynamic";
     widgetBackgroundColor = "sch";
-    popupTransparency = 0.9;
+
+    # Frosted surfaces: niri supports ext-background-effect-v1, so blur keeps
+    # translucent popups readable.
+    blurEnabled = true;
+    popupTransparency = 0.8;
   };
 }

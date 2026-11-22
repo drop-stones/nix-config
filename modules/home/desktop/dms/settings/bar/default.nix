@@ -10,8 +10,9 @@
         autoHide = true;
         spacing = 0;
         innerPadding = 4; # pre-2.1 default, kept to preserve the current look
-        transparency = 0.9;
-        widgetTransparency = 0.9;
+        # match popupTransparency (settings/theme.nix)
+        transparency = 0.8;
+        widgetTransparency = 0.8;
       }
     )
   ];
