@@ -28,14 +28,17 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Dank Linux: Desktop shell for wayland compositors
+    # DMS (Dux Modular Shell, formerly DankMaterialShell): desktop shell
+    # for wayland compositors.
+    # Pinned to a release series; bump together with `dms-greeter` below
+    # (dux-greeter has no `stable` branch).
     dms = {
-      url = "github:AvengeMedia/DankMaterialShell/stable";
+      url = "github:duxlabs-dev/dux-shell/stable-2.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # DMS greeter, split out of DankMaterialShell in 2.1.
-    # Pinned to the branch matching the `dms` stable series above.
+    # DMS greeter, split out of the shell in 2.1.
+    # Pinned to the same release series as `dms` above.
     dms-greeter = {
       url = "github:duxlabs-dev/dux-greeter/stable-2.1";
       inputs.nixpkgs.follows = "nixpkgs";
