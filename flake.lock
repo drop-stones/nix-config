@@ -394,11 +394,11 @@
     "wallpapers": {
       "flake": false,
       "locked": {
-        "lastModified": 1795269048,
-        "narHash": "sha256-km9XoClsilm+h/KpzAoFMb0eWA3DWxvlBODHJ/HAIY0=",
+        "lastModified": 1795314052,
+        "narHash": "sha256-60DslkmniWWJoL+vdLQRf0qHt5sEC1lOZ/z+KmAO67o=",
         "ref": "refs/heads/main",
-        "rev": "db1c96b232c6e666004b0993f956ab06ad96635d",
-        "revCount": 7,
+        "rev": "3bff7ea0bd673a5d569a9df30dad3fb5d108644b",
+        "revCount": 8,
         "type": "git",
         "url": "ssh://git@github.com/drop-stones/wallpapers"
       },

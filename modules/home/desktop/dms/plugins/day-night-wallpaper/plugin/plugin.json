@@ -1,0 +1,11 @@
+{
+  "id": "dayNightWallpaper",
+  "name": "Day/Night Wallpaper",
+  "description": "Switches the wallpaper folder at sunrise and sunset, following the night mode schedule",
+  "version": "1.0.0",
+  "author": "drop-stones",
+  "type": "daemon",
+  "capabilities": ["wallpaper"],
+  "component": "./DayNightWallpaper.qml",
+  "icon": "wallpaper"
+}
