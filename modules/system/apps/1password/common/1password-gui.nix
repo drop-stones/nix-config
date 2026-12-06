@@ -1,4 +1,9 @@
-_: {
+{ pkgs-unstable, ... }:
+{
   # 1Password: Multi-platform password manager
-  programs._1password-gui.enable = true;
+  programs._1password-gui = {
+    enable = true;
+    # Follow new releases (Muse integration requires 8.12.42+), which stable does not get
+    package = pkgs-unstable._1password-gui;
+  };
 }
