@@ -86,6 +86,16 @@
       flake = false;
     };
 
+    # Claude Code plugins and skills
+    claude-plugins-official = {
+      url = "github:anthropics/claude-plugins-official";
+      flake = false;
+    };
+    mattpocock-skills = {
+      url = "github:mattpocock/skills";
+      flake = false;
+    };
+
     # fish plugins
     betterescape-fish = {
       url = "github:drop-stones/betterescape.fish";

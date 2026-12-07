@@ -36,6 +36,22 @@
         "type": "github"
       }
     },
+    "claude-plugins-official": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796524645,
+        "narHash": "sha256-tOHJLgjW4AgqivlT13hDw1wzhG7OmV64HdqlaiTSRNQ=",
+        "owner": "anthropics",
+        "repo": "claude-plugins-official",
+        "rev": "669039194fe272fe458c3c112cb6441b6dcc25a2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anthropics",
+        "repo": "claude-plugins-official",
+        "type": "github"
+      }
+    },
     "dank-qml-common": {
       "flake": false,
       "locked": {
@@ -239,6 +255,22 @@
         "type": "github"
       }
     },
+    "mattpocock-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796641915,
+        "narHash": "sha256-FU/CPeAqkPG/uxgr5whV8KHBMIDeGlNlvnt8bJm4dt4=",
+        "owner": "mattpocock",
+        "repo": "skills",
+        "rev": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mattpocock",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -373,12 +405,14 @@
       "inputs": {
         "agenix": "agenix",
         "betterescape-fish": "betterescape-fish",
+        "claude-plugins-official": "claude-plugins-official",
         "disko": "disko",
         "dms": "dms",
         "dms-greeter": "dms-greeter",
         "git-hooks": "git-hooks",
         "home-manager": "home-manager",
         "initcache-fish": "initcache-fish",
+        "mattpocock-skills": "mattpocock-skills",
         "nix-darwin": "nix-darwin",
         "nix-flatpak": "nix-flatpak",
         "nix-hazkey": "nix-hazkey",
