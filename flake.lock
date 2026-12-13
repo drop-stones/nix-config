@@ -388,11 +388,11 @@
     "nvim-config": {
       "flake": false,
       "locked": {
-        "lastModified": 1786251495,
-        "narHash": "sha256-xjlAqYbGIrdlJZqjBoHXuuUr5SWghQuE+kS6kpkGyw8=",
+        "lastModified": 1797160689,
+        "narHash": "sha256-vVtgF7xQcJrK9rDmp+gJrPOmX41at+eFeiyE+0LfUsU=",
         "owner": "drop-stones",
         "repo": "nvim-config",
-        "rev": "dce7833b41cc32b35f80507f7df1a640d3ea3a4d",
+        "rev": "8c1a37cdf44fcbe49bdf35186a0d261307343799",
         "type": "github"
       },
       "original": {
