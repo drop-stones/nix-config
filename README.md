@@ -41,6 +41,14 @@ See the README in each host directory:
 - [macOS (darwin) installation](hosts/darwin/README.md)
 - [WSL2 installation](hosts/wsl/README.md)
 
+After the first boot, clone the repository with ghq:
+
+```bash
+ghq get drop-stones/nix-config
+```
+
+`nh` expects the local checkout at `~/ghq/github.com/drop-stones/nix-config` (see [modules/system/dev/nh/nh.nix](modules/system/dev/nh/nh.nix)).
+
 ## Work Profile
 
 See [work/README.md](work/README.md) for the work-only configuration (agenix-encrypted secrets + work-specific Nix modules).
