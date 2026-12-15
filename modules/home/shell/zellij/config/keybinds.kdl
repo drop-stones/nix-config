@@ -91,7 +91,12 @@ keybinds clear-defaults=true {
   renamepane {
     bind "Esc" { UndoRenamePane; SwitchToMode "Pane"; }
   }
+  renamesession {
+    bind "Esc" { UndoRenameSession; SwitchToMode "Session"; }
+  }
   session {
+    // rename session
+    bind "r" { SwitchToMode "RenameSession"; SessionNameInput 0; }
     // detach
     bind "d" { Detach; }
     // zellij-loom
