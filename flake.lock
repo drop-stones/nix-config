@@ -444,11 +444,11 @@
     "work-config": {
       "flake": false,
       "locked": {
-        "lastModified": 1785992649,
-        "narHash": "sha256-lL9asqo7e+eG3ttZmgl5x8EPOthAVbCgpvvqMslCnzM=",
+        "lastModified": 1797167193,
+        "narHash": "sha256-Zifb7TywfwmV90lfjSqJtRUxFFEDn2j8fFGKs294wAY=",
         "ref": "refs/heads/main",
-        "rev": "dfd9511b0a4e3d790974668d01e88900fb3ca5b1",
-        "revCount": 57,
+        "rev": "f0e77b42e5061d4d9d9c2ed63c1c520ed16b1ade",
+        "revCount": 59,
         "type": "git",
         "url": "ssh://git@github.com/drop-stones/work-config"
       },
