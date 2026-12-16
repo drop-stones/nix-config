@@ -55,6 +55,16 @@
       group = "users";
       mode = "0400";
     };
+    # nvim: reuse the Windows (chezmoi) overlay for plugins/util, which is
+    # platform-neutral (gitbrowse patterns and the work obsidian vault).
+    "nvim-plugins-util" = {
+      symlink = true;
+      path = "${host.user.homeDirectory}/.config/nvim/lua/plugins/util/work.lua";
+      file = "${work-config}/chezmoi/dot_config/nvim/lua/plugins/util/encrypted_work.lua.age";
+      owner = "${host.user.username}";
+      group = "users";
+      mode = "0400";
+    };
     # nix-daemon proxy (decrypted to /run/agenix, root-owned; not symlinked to home)
     "nix-daemon-proxy" = {
       file = "${work-config}/nixos-wsl/nix-daemon/proxy.env.age";
