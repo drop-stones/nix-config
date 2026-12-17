@@ -17,18 +17,18 @@ plugins {
   configuration location="zellij:configuration"
   plugin-manager location="zellij:plugin-manager"
   about location="zellij:about"
-  zellij-loom location="https://github.com/drop-stones/zellij-loom/releases/latest/download/zellij-loom.wasm" {
+  zellij-loom location="file:@zellij_loom@" {
     keybind_mode "vim"
   }
-  zellij-hud location="https://github.com/drop-stones/zellij-hud/releases/latest/download/zellij-hud.wasm" {
+  zellij-hud location="file:@zellij_hud@" {
     style "powerline"
     theme "tokyonight"
   }
-  im-switch location="https://github.com/drop-stones/im-switch.zellij/releases/latest/download/im-switch.wasm" {
+  im-switch location="file:@im_switch@" {
     default_im "keyboard-us"
     wsl2_server true
   }
-  zellij-dispatch location="https://github.com/drop-stones/zellij-dispatch/releases/latest/download/zellij-dispatch.wasm" {
+  zellij-dispatch location="file:@zellij_dispatch@" {
     match_processes "nvim"
   }
 }

@@ -239,6 +239,18 @@
         "type": "github"
       }
     },
+    "im-switch-wasm": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-KtvlxcCEN0mJoqzvFburzYDrgrQiSwh15gtA9MnZmD8=",
+        "type": "file",
+        "url": "https://github.com/drop-stones/im-switch.zellij/releases/latest/download/im-switch.wasm"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/drop-stones/im-switch.zellij/releases/latest/download/im-switch.wasm"
+      }
+    },
     "initcache-fish": {
       "flake": false,
       "locked": {
@@ -411,6 +423,7 @@
         "dms-greeter": "dms-greeter",
         "git-hooks": "git-hooks",
         "home-manager": "home-manager",
+        "im-switch-wasm": "im-switch-wasm",
         "initcache-fish": "initcache-fish",
         "mattpocock-skills": "mattpocock-skills",
         "nix-darwin": "nix-darwin",
@@ -422,7 +435,10 @@
         "nvim-config": "nvim-config",
         "wallpapers": "wallpapers",
         "work-config": "work-config",
-        "wslwrap-fish": "wslwrap-fish"
+        "wslwrap-fish": "wslwrap-fish",
+        "zellij-dispatch-wasm": "zellij-dispatch-wasm",
+        "zellij-hud-wasm": "zellij-hud-wasm",
+        "zellij-loom-wasm": "zellij-loom-wasm"
       }
     },
     "wallpapers": {
@@ -471,6 +487,42 @@
         "owner": "drop-stones",
         "repo": "wslwrap.fish",
         "type": "github"
+      }
+    },
+    "zellij-dispatch-wasm": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-xLkzLuCJ26JNxMKHbA7OVUmr2ekbJWEIfyxN3cvCfiU=",
+        "type": "file",
+        "url": "https://github.com/drop-stones/zellij-dispatch/releases/latest/download/zellij-dispatch.wasm"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/drop-stones/zellij-dispatch/releases/latest/download/zellij-dispatch.wasm"
+      }
+    },
+    "zellij-hud-wasm": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-PWp55Gxt5sJh52nDOO0anpElznihnv693IabOWzvCWM=",
+        "type": "file",
+        "url": "https://github.com/drop-stones/zellij-hud/releases/latest/download/zellij-hud.wasm"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/drop-stones/zellij-hud/releases/latest/download/zellij-hud.wasm"
+      }
+    },
+    "zellij-loom-wasm": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-0N7jk7gTRxhALxlIdx1Ehjak3hS/orwplSRmWWOiUTM=",
+        "type": "file",
+        "url": "https://github.com/drop-stones/zellij-loom/releases/latest/download/zellij-loom.wasm"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/drop-stones/zellij-loom/releases/latest/download/zellij-loom.wasm"
       }
     }
   },
