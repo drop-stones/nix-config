@@ -1,7 +1,7 @@
 { host, lib, ... }:
 {
-  # Deploy default settings only when not using the work profile
-  xdg.configFile."claude/settings.json" = lib.mkIf (host.user.profile != "work") {
-    source = ./settings.json;
-  };
+  # Skipped on the work profile, which deploys its own settings.json via agenix
+  programs.claude-code.settings = lib.mkIf (host.user.profile != "work") (
+    lib.importJSON ./settings.json
+  );
 }
