@@ -1,9 +1,4 @@
-{
-  config,
-  host,
-  lib,
-  ...
-}:
+{ config, lib, ... }:
 let
   inherit (config.my) notesDir;
 in
@@ -14,8 +9,7 @@ in
     description = "Notes repository whose wiki Claude Code loads as context and whose inbox it may write to.";
   };
 
-  # Skipped on the work profile, which deploys its own settings.json and CLAUDE.md via agenix
-  config.programs.claude-code = lib.mkIf (host.user.profile != "work") {
+  config.programs.claude-code = {
     context = ''
       ## Personal Context
 

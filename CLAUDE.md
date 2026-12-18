@@ -28,7 +28,7 @@ The repository is organized into three conceptual layers:
 - `lib/` - Custom Nix library functions
 - `pkgs/` - Custom packages
 - `overlays/` - Nixpkgs overlays
-- `data/` - Per-user/platform data (username, homeDirectory, profile, git config)
+- `data/` - Per-user/platform data (username, homeDirectory, git config)
 
 ## Module Classification
 
@@ -45,7 +45,7 @@ Modules are categorized by **purpose**, not by implementation:
 - Automatic imports are done with `localLib.importModules ./. { host; platforms?; }`, which collects `*.nix` files and subdirectories containing a `default.nix`
 - Every auto-importing `default.nix` (category-level ones included) forwards `host`, so subdirectories named after a known platform (`nixos`, `darwin`, `wsl`) are imported only when they match `host.platform`; shared config goes in a `common/` subdirectory
 - Pass `platforms = [ ... ]` to skip a module entirely unless `host.platform` is in the list (e.g. `fonts/` uses `[ "nixos" "darwin" ]`)
-- Use `host.user.profile` (`"personal"` | `"work"`) to conditionally skip modules or config files (e.g., claude-code settings.json)
+- Hosts built outside this repository (e.g. the work host) use the exported `lib.mkNixosHost` and layer their own modules on top; keep this repository free of work-specific conditionals
 
 ## Nix Conventions
 

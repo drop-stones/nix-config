@@ -28,7 +28,7 @@ NixOS and Home Manager configuration for multiple platforms.
 ├── lib/             # Custom Nix library functions
 ├── pkgs/            # Custom packages
 ├── overlays/        # Nixpkgs overlays
-└── data/            # Per-user/platform data (username, homeDirectory, profile, ...)
+└── data/            # Per-user/platform data (username, homeDirectory, ...)
 ```
 
 ## Installation
