@@ -20,7 +20,7 @@ The repository is organized into three conceptual layers:
 - `system/` - Per-platform NixOS/darwin base settings and module enablement (common, nixos, darwin, wsl)
 - `modules/` - Reusable module library
   - `home/shell/` - Shell environment and terminal tools (fish, zellij, bat, fzf, etc.)
-  - `home/dev/` - Development tools (git, neovim, claude-code, copilot, ssh, etc.)
+  - `home/dev/` - Development tools (git, neovim, claude-code, ssh, etc.)
   - `home/apps/` - GUI applications (firefox, alacritty, steam, 1password)
   - `home/desktop/` - Desktop environment (DMS, niri, fonts, theme, fcitx5, etc.)
   - `home/lang/` - Language toolchains (nix, rust, python, nodejs, etc.)
@@ -36,7 +36,7 @@ The repository is organized into three conceptual layers:
 Modules are categorized by **purpose**, not by implementation:
 
 - **shell**: Would you use it without a development project? (bat, fzf, fish, zellij)
-- **dev**: Requires a development project context (git, neovim, claude-code, copilot)
+- **dev**: Requires a development project context (git, neovim, claude-code)
 - **apps**: GUI applications launched by the user (firefox, steam, 1password)
 - **desktop**: Desktop environment infrastructure (window manager, input method, theme)
 - **lang**: Programming language toolchains
@@ -46,7 +46,7 @@ Modules are categorized by **purpose**, not by implementation:
 - Automatic imports are done with `localLib.importModules ./. { host; platforms?; }`, which collects `*.nix` files and subdirectories containing a `default.nix`
 - Every auto-importing `default.nix` (category-level ones included) forwards `host`, so subdirectories named after a known platform (`nixos`, `darwin`, `wsl`) are imported only when they match `host.platform`; shared config goes in a `common/` subdirectory
 - Pass `platforms = [ ... ]` to skip a module entirely unless `host.platform` is in the list (e.g. `fonts/` uses `[ "nixos" "darwin" ]`)
-- Use `host.user.profile` (`"personal"` | `"work"`) to conditionally skip modules or config files (e.g., copilot-instructions.md, claude-code settings.json)
+- Use `host.user.profile` (`"personal"` | `"work"`) to conditionally skip modules or config files (e.g., claude-code settings.json)
 
 ## Nix Conventions
 

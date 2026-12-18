@@ -29,15 +29,6 @@
       group = "users";
       mode = "0400";
     };
-    # copilot
-    "copilot-instructions" = {
-      symlink = true;
-      path = "${host.user.homeDirectory}/.config/copilot/copilot-instructions.md";
-      file = "${work-config}/nixos-wsl/copilot/copilot-instructions.md.age";
-      owner = "${host.user.username}";
-      group = "users";
-      mode = "0400";
-    };
     # claude-code
     "claude-settings" = {
       symlink = true;
