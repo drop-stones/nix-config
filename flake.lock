@@ -1,25 +1,5 @@
 {
   "nodes": {
-    "agenix": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792507013,
-        "narHash": "sha256-8tKjSQajD3mUND1GaAuaWTcuyUpgcGsh5V+l4ibzC7U=",
-        "owner": "ryantm",
-        "repo": "agenix",
-        "rev": "5e5b88a0c8e56f291a108c2fe9934054d9745b2e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ryantm",
-        "repo": "agenix",
-        "type": "github"
-      }
-    },
     "betterescape-fish": {
       "flake": false,
       "locked": {
@@ -415,7 +395,6 @@
     },
     "root": {
       "inputs": {
-        "agenix": "agenix",
         "betterescape-fish": "betterescape-fish",
         "claude-plugins-official": "claude-plugins-official",
         "disko": "disko",
@@ -434,7 +413,6 @@
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nvim-config": "nvim-config",
         "wallpapers": "wallpapers",
-        "work-config": "work-config",
         "wslwrap-fish": "wslwrap-fish",
         "zellij-dispatch-wasm": "zellij-dispatch-wasm",
         "zellij-hud-wasm": "zellij-hud-wasm",
@@ -455,22 +433,6 @@
       "original": {
         "type": "git",
         "url": "ssh://git@github.com/drop-stones/wallpapers"
-      }
-    },
-    "work-config": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797167193,
-        "narHash": "sha256-Zifb7TywfwmV90lfjSqJtRUxFFEDn2j8fFGKs294wAY=",
-        "ref": "refs/heads/main",
-        "rev": "f0e77b42e5061d4d9d9c2ed63c1c520ed16b1ade",
-        "revCount": 59,
-        "type": "git",
-        "url": "ssh://git@github.com/drop-stones/work-config"
-      },
-      "original": {
-        "type": "git",
-        "url": "ssh://git@github.com/drop-stones/work-config"
       }
     },
     "wslwrap-fish": {

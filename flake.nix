@@ -44,12 +44,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # secrets management
-    agenix = {
-      url = "github:ryantm/agenix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # fcitx5-hazkey packaged for NixOS
     nix-hazkey = {
       url = "github:aster-void/nix-hazkey";
@@ -66,12 +60,6 @@
     git-hooks = {
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # work-only private config (encrypted secrets + work-profile Nix modules)
-    work-config = {
-      url = "git+ssh://git@github.com/drop-stones/work-config";
-      flake = false;
     };
 
     # wallpapers
@@ -172,7 +160,6 @@
       nixosConfigurations = {
         nixos = import ./hosts/nixos args;
         nixos-wsl = import ./hosts/wsl args;
-        nixos-wsl-work = import ./hosts/wsl-work args;
       };
       darwinConfigurations = {
         darwin = import ./hosts/darwin args;

@@ -8,7 +8,6 @@ NixOS and Home Manager configuration for multiple platforms.
 |------|----------|-------------|-------------|
 | [`nixos`](hosts/nixos/) | NixOS | x86_64-linux | Standalone NixOS desktop |
 | [`nixos-wsl`](hosts/wsl/) | NixOS on WSL2 | x86_64-linux | WSL2 personal environment |
-| [`nixos-wsl-work`](hosts/wsl-work/) | NixOS on WSL2 | x86_64-linux | WSL2 work environment (with [work profile](work/)) |
 | [`darwin`](hosts/darwin/) | macOS (nix-darwin) | x86_64-darwin | Intel Mac |
 
 ## Repository Structure
@@ -29,8 +28,7 @@ NixOS and Home Manager configuration for multiple platforms.
 ├── lib/             # Custom Nix library functions
 ├── pkgs/            # Custom packages
 ├── overlays/        # Nixpkgs overlays
-├── data/            # Per-user/platform data (username, homeDirectory, profile, ...)
-└── work/            # Work-profile module (agenix secrets + work-only packages)
+└── data/            # Per-user/platform data (username, homeDirectory, profile, ...)
 ```
 
 ## Installation
@@ -49,6 +47,8 @@ ghq get drop-stones/nix-config
 
 `nh` expects the local checkout at `~/ghq/github.com/drop-stones/nix-config` (see [modules/system/dev/nh/nh.nix](modules/system/dev/nh/nh.nix)).
 
-## Work Profile
+## Downstream Flakes
 
-See [work/README.md](work/README.md) for the work-only configuration (agenix-encrypted secrets + work-specific Nix modules).
+The custom library is exported as `lib`, so another flake can build a host on
+top of this configuration with `lib.mkNixosHost` and add its own modules (the
+work host is maintained this way in a separate repository).

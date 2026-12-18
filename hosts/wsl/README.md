@@ -35,11 +35,3 @@ sudo nixos-rebuild switch --flake "github:drop-stones/nix-config#nixos-wsl"
 WSL reuses the Windows-side 1Password for SSH agent and Git commit signing.
 See [modules/system/apps/1password/common/README.md](../../modules/system/apps/1password/common/README.md)
 for the required Windows-side settings.
-
-## nixos-wsl-work Variant
-
-The [`nixos-wsl-work`](../wsl-work/) host uses the same platform (`wsl`) but with different user data (`work` instead of `drop-stones`). It also enables the [work profile](../../work/) via `profile = "work"`.
-
-```bash
-sudo nixos-rebuild switch --flake "github:drop-stones/nix-config#nixos-wsl-work"
-```

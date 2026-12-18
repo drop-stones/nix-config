@@ -1,5 +1,5 @@
 # mkNixosSystem :: {
-#   host: { user: { username: string, profile: string, ... }, platform: string, ... },
+#   host: { user: { username: string, ... }, platform: string, ... },
 #   system: string,
 #   systemModules: [ module ],
 #   homeModules: [ module ],
@@ -8,14 +8,10 @@
 #
 # Build a NixOS system configuration and integrate Home Manager:
 # - appends home-manager.nixosModules.home-manager to the NixOS module list
-# - conditionally loads work/ when host.user.profile == "work"
 # - reuses the same pkgs set between NixOS and Home Manager
 # - forwards specialArgs to Home Manager via extraSpecialArgs
 # - imports the given Home Manager modules for the specified user
-{ lib, home-manager, ... }@args:
-let
-  fromRoot = import ../fromRoot.nix args;
-in
+{ lib, home-manager, ... }:
 {
   host,
   system,
@@ -27,18 +23,15 @@ in
 lib.nixosSystem {
   inherit system specialArgs;
 
-  modules =
-    systemModules
-    ++ lib.optionals (host.user.profile == "work") [ (fromRoot "work") ]
-    ++ [
-      home-manager.nixosModules.home-manager
-      {
-        home-manager = {
-          useGlobalPkgs = true;
-          useUserPackages = true;
-          extraSpecialArgs = specialArgs;
-          users.${host.user.username}.imports = homeModules;
-        };
-      }
-    ];
+  modules = systemModules ++ [
+    home-manager.nixosModules.home-manager
+    {
+      home-manager = {
+        useGlobalPkgs = true;
+        useUserPackages = true;
+        extraSpecialArgs = specialArgs;
+        users.${host.user.username}.imports = homeModules;
+      };
+    }
+  ];
 }

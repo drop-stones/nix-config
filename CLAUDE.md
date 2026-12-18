@@ -15,7 +15,7 @@ The repository is organized into three conceptual layers:
 2. **platform** — per-platform base settings and module enablement (`home/`, `system/`)
 3. **module** — reusable module library, basically platform-agnostic (`modules/`)
 
-- `hosts/` - Host-specific configurations (nixos, wsl, wsl-work, darwin)
+- `hosts/` - Host-specific configurations (nixos, wsl, darwin)
 - `home/` - Per-platform Home Manager base settings and module enablement (common, nixos, darwin, wsl)
 - `system/` - Per-platform NixOS/darwin base settings and module enablement (common, nixos, darwin, wsl)
 - `modules/` - Reusable module library
@@ -29,7 +29,6 @@ The repository is organized into three conceptual layers:
 - `pkgs/` - Custom packages
 - `overlays/` - Nixpkgs overlays
 - `data/` - Per-user/platform data (username, homeDirectory, profile, git config)
-- `work/` - Work-profile NixOS module (agenix secrets + work-only packages, auto-loaded when `host.user.profile == "work"`)
 
 ## Module Classification
 
