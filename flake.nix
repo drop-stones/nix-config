@@ -165,6 +165,10 @@
       );
     in
     {
+      # Custom Nix library (e.g. mkNixosHost), exported for downstream flakes
+      # that build hosts on top of this configuration.
+      lib = localLib;
+
       nixosConfigurations = {
         nixos = import ./hosts/nixos args;
         nixos-wsl = import ./hosts/wsl args;
