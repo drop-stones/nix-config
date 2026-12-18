@@ -19,9 +19,7 @@
       "Bash(systemctl:*)",
       "Bash(journalctl:*)",
       "Bash(gh:*)",
-      "WebSearch",
-      "Read(~/ghq/github.com/drop-stones/notes/**)",
-      "Edit(~/ghq/github.com/drop-stones/notes/raw/inbox/**)"
+      "WebSearch"
     ]
   }
 }

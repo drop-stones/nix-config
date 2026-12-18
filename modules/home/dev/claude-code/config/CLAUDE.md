@@ -31,7 +31,3 @@ These skills can only be started by the user. Suggest the matching one in one li
 - `/handoff`: at a natural break in a long session, or when the context is getting large
 - `/teach`: when the user wants to learn a topic over multiple sessions
 - `/revise-claude-md`: after a session that uncovered non-obvious commands, gotchas, or conventions
-
-## Personal Context
-
-@~/ghq/github.com/drop-stones/notes/wiki/CONTEXT.md
