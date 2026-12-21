@@ -2,6 +2,5 @@
 {
   settings = {
     "gpg \"ssh\"".program = "op-ssh-sign-wsl.exe";
-    core.sshCommand = "ssh.exe";
   };
 }
