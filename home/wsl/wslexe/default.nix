@@ -25,6 +25,7 @@
       "powershell.exe"
       "pwsh"
       "pwsh.exe"
+      "rundll32.exe"
       "wsl"
     ];
 
