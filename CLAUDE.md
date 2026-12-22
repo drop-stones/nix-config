@@ -66,3 +66,15 @@ Modules are categorized by **purpose**, not by implementation:
 
 - Use `_:` when no arguments are needed (linter preference)
 - Destructure only the arguments you need: `{ pkgs, lib, ... }:`
+
+### Building and Checking
+
+- Flakes ignore untracked files: `git add -N <new files>` before `nix build` or switching
+- Check a host's Home Manager output without switching: build `.#nixosConfigurations.<host>.config.home-manager.users.<user>.home.activationPackage` and inspect `home-files/`
+- Flake `inputs` must be literal: no `let` bindings or string interpolation in URLs
+- Never bump `stateVersion` when moving to a new NixOS release
+
+### WSL
+
+- Windows executables go in `programs.wslexe` (`home/wsl/wslexe/default.nix`): `onWindowsFs` (Windows exe under `/mnt/[a-z]/`), `always`, and per-command `options`; never hard-code Windows paths
+- Claude Code settings are Nix attrsets (`modules/home/dev/claude-code/settings/`); lists such as `permissions.allow` merge across modules and downstream flakes
