@@ -4,10 +4,8 @@ let
 in
 {
   programs.claude-code = {
-    plugins = [
-      # /revise-claude-md and the claude-md-improver skill
-      "${claude-plugins-official}/plugins/claude-md-management"
-    ];
+    # /revise-claude-md and the claude-md-improver skill
+    plugins.claude-md-management = "${claude-plugins-official}/plugins/claude-md-management";
 
     skills = {
       # /grill-me delegates to the grilling skill, so both are required
