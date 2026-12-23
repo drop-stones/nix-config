@@ -10,11 +10,11 @@ and (potentially) the 1Password CLI.
 | Install 1Password GUI | [`1password-gui.nix`](./1password-gui.nix) | NixOS |
 | Enable system integration (`programs._1password`) | [`1password.nix`](./1password.nix) | NixOS |
 | polkit policy owner | [`1password-gui.nix`](./1password-gui.nix) | NixOS |
-| Autostart on graphical session | [`modules/home/apps/1password/systemd.nix`](../../../../modules/home/apps/1password/systemd.nix) | NixOS |
+| Autostart on graphical session | [`modules/home/apps/1password/nixos/default.nix`](../../../../modules/home/apps/1password/nixos/default.nix) | NixOS |
 | `SSH_AUTH_SOCK` / `IdentityAgent` → 1Password agent | [`modules/home/dev/ssh/nixos/1password.nix`](../../../../modules/home/dev/ssh/nixos/1password.nix) | NixOS |
 | Git commit signing via 1Password SSH key | [`data/git/*.nix`](../../../../data/git/) | All |
 | WSL: bridge Linux `SSH_AUTH_SOCK` to the Windows 1Password agent (`wsl.ssh-agent`) | [`system/wsl/ssh.nix`](../../../../system/wsl/ssh.nix) | WSL |
-| WSL: symlink Windows `op-ssh-sign-wsl.exe` into WSL `PATH` | [`modules/home/shell/fish/wsl/plugins/wslwrap/interactive.nix`](../../../../modules/home/shell/fish/wsl/plugins/wslwrap/interactive.nix) | WSL |
+| WSL: expose Windows `op-ssh-sign-wsl.exe` in WSL `PATH` | [`home/wsl/wslexe/default.nix`](../../../../home/wsl/wslexe/default.nix) | WSL |
 
 ## Manual GUI Setup (per device)
 
@@ -42,7 +42,7 @@ Windows-side 1Password:
 - SSH keys live in Windows 1Password and are served by its built-in agent;
   `wsl2-ssh-agent` (NixOS-WSL's `wsl.ssh-agent`) relays Linux openssh's
   `SSH_AUTH_SOCK` to it, so any Linux tool calling `ssh` can use the keys
-- `op-ssh-sign-wsl.exe` (symlinked by wslwrap) is used for Git commit signing
+- `op-ssh-sign-wsl.exe` (exposed by wslexe) is used for Git commit signing
 
 On the **WSL side**, no extra setup is required after `nixos-rebuild switch`.
 
