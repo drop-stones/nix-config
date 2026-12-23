@@ -53,5 +53,5 @@ reboot
 
 ### 1Password
 
-See [modules/system/apps/1password/common/README.md](../../modules/system/apps/1password/common/README.md)
+See [modules/system/apps/1password/README.md](../../modules/system/apps/1password/README.md)
 for the manual GUI settings that must be enabled after first launch.
