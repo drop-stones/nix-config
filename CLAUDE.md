@@ -40,6 +40,9 @@ Features (`modules/features/<category>/`) are categorized by **purpose**, not by
 - Read context from den, not from module arguments: `host` (e.g. `host.wsl.enable`) and `user` (e.g. `user.userName`) in an aspect function or class module
 - WSL-only parts of a feature go in `_wsl/`, imported when `host.wsl.enable`
 - Packages not in nixpkgs live next to the feature that uses them (e.g. fish's `_pkgs/`), added by its overlay
+- Every `.nix` outside a `/_` directory is a flake-parts module: plain NixOS/Home Manager modules and package files go under `_nixos/`, `_homeManager/`, `_wsl/` or `_pkgs/`
+- den drops content silently: `homeManager` on host-included aspects reaches users only through `den.batteries.host-aspects` (`modules/den.nix`), and an unknown aspect key becomes a class nobody reads
+- A new host is `modules/hosts/<name>/<name>.nix` declaring `den.hosts.x86_64-linux.<name>`; its name is its hostName, which `nh os switch` matches
 
 ## Nix Conventions
 
@@ -66,6 +69,9 @@ Features (`modules/features/<category>/`) are categorized by **purpose**, not by
 - Check a host's Home Manager output without switching: build `.#nixosConfigurations.<host>.config.home-manager.users.<user>.home.activationPackage` and inspect `home-files/`
 - Flake `inputs` must be literal: no `let` bindings or string interpolation in URLs
 - Never bump `stateVersion` when moving to a new NixOS release
+- Verify behaviour-preserving refactors by comparing `nix eval --raw .#nixosConfigurations.<host>.config.system.build.toplevel.drvPath` before and after; if only ordering changed it, compare sorted sets (packages, units, config files) or use `nix run nixpkgs#nix-diff`
+- Module import order is not stable across refactors: pin order-sensitive merges (e.g. `programs.fish.interactiveShellInit`) with `lib.mkOrder` instead of relying on file order
+- Format with `nix fmt`; a nixfmt from another nixpkgs can format differently from the pre-commit hook
 
 ### WSL
 
