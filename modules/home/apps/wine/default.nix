@@ -1,5 +1,1 @@
-{ localLib, host, ... }:
-localLib.importModules ./. {
-  inherit host;
-  platforms = [ "nixos" ];
-}
+{ localLib, host, ... }: localLib.importModules ./. { inherit host; }
