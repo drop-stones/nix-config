@@ -15,7 +15,7 @@ The repository is organized into three conceptual layers:
 2. **platform** — per-platform base settings and module enablement (`home/`, `system/`)
 3. **module** — reusable module library, basically platform-agnostic (`modules/`)
 
-- `hosts/` - Host-specific configurations (nixos, wsl, macbook)
+- `hosts/` - Host-specific configurations (desktop, wsl, macbook)
 - `home/` - Per-platform Home Manager base settings and module enablement (common, nixos, wsl)
 - `system/` - Per-platform NixOS base settings and module enablement (common, nixos, wsl)
 - `modules/` - Reusable module library

@@ -25,7 +25,7 @@
 ## Step 2: Rebuild with nix-config
 
 ```bash
-sudo nixos-rebuild switch --flake "github:drop-stones/nix-config#nixos-wsl"
+sudo nixos-rebuild switch --flake "github:drop-stones/nix-config#wsl"
 ```
 
 ## Step 3: Configure Apps

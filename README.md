@@ -6,8 +6,8 @@ NixOS and Home Manager configuration for multiple platforms.
 
 | Host | Platform | Architecture | Description |
 |------|----------|-------------|-------------|
-| [`nixos`](hosts/nixos/) | NixOS | x86_64-linux | Standalone NixOS desktop |
-| [`nixos-wsl`](hosts/wsl/) | NixOS on WSL2 | x86_64-linux | WSL2 personal environment |
+| [`desktop`](hosts/desktop/) | NixOS | x86_64-linux | Standalone NixOS desktop |
+| [`wsl`](hosts/wsl/) | NixOS on WSL2 | x86_64-linux | WSL2 personal environment |
 | [`macbook`](hosts/macbook/) | NixOS | x86_64-linux | MacBook Pro 13" 2020 (Intel, T2) |
 
 ## Repository Structure
@@ -35,7 +35,7 @@ NixOS and Home Manager configuration for multiple platforms.
 
 See the README in each host directory:
 
-- [NixOS installation](hosts/nixos/README.md)
+- [Desktop installation](hosts/desktop/README.md)
 - [MacBook installation](hosts/macbook/README.md)
 - [WSL2 installation](hosts/wsl/README.md)
 

@@ -1,4 +1,4 @@
-# NixOS Installation
+# Desktop Installation
 
 ## Prerequisites
 
@@ -22,7 +22,7 @@ Run disko to partition and mount the disk:
 ```bash
 sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko -- \
   --mode zap_create_mount \
-  --flake github:drop-stones/nix-config#nixos
+  --flake github:drop-stones/nix-config#desktop
 ```
 
 ## Step 3: Generate hardware-configuration.nix
@@ -32,12 +32,12 @@ sudo nixos-generate-config --no-filesystems --root /mnt
 cat /mnt/etc/nixos/hardware-configuration.nix
 ```
 
-Copy the output into `hosts/nixos/hardware-configuration.nix` and commit it.
+Copy the output into `hosts/desktop/hardware-configuration.nix` and commit it.
 
 ## Step 4: Install
 
 ```bash
-sudo nixos-install --no-write-lock-file --flake github:drop-stones/nix-config#nixos
+sudo nixos-install --no-write-lock-file --flake github:drop-stones/nix-config#desktop
 ```
 
 ## Step 5: Post-install

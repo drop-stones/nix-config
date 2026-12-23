@@ -16,7 +16,7 @@ setup-age-key profile="work":
     @echo "Placed /etc/age/keys.txt for profile '{{profile}}'"
 
 # Rebuild and switch system configuration. Extra args go to the command,
-# e.g. `just switch --hostname nixos-wsl` before the hostname matches.
+# e.g. `just switch --hostname wsl` before the hostname matches.
 switch *args:
     nh os switch . {{args}}
 

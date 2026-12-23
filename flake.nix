@@ -155,8 +155,8 @@
       lib = localLib;
 
       nixosConfigurations = {
-        nixos = import ./hosts/nixos args;
-        nixos-wsl = import ./hosts/wsl args;
+        desktop = import ./hosts/desktop args;
+        wsl = import ./hosts/wsl args;
         macbook = import ./hosts/macbook args;
       };
 
