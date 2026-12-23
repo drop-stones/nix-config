@@ -11,11 +11,11 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
 
-    # den: aspect-oriented host configurations (den/). 0.x: minor releases
+    # den: aspect-oriented host configurations (modules/). 0.x: minor releases
     # can break, so pin a tag and read the release notes before bumping.
     den.url = "github:denful/den/v0.21.0";
 
-    # Loads every module under a directory (used for den/)
+    # Loads every module under a directory (used for modules/)
     import-tree.url = "github:denful/import-tree";
 
     home-manager = {
@@ -134,10 +134,10 @@
   outputs =
     inputs:
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
-      # nixosConfigurations come from den (den/)
+      # nixosConfigurations come from den (modules/)
       imports = [
         inputs.git-hooks.flakeModule
-        (inputs.import-tree ./den)
+        (inputs.import-tree ./modules)
       ];
 
       systems = [ "x86_64-linux" ];

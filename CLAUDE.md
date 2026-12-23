@@ -11,7 +11,7 @@ This is a NixOS and Home Manager configuration repository supporting multiple pl
 
 Hosts are built with [den](https://den.denful.dev), following the dendritic pattern:
 
-- `den/` - Every file is a flake-parts module loaded with import-tree; paths containing `/_` are skipped
+- `modules/` - Every file is a flake-parts module loaded with import-tree; paths containing `/_` are skipped
   - `den.nix` - den setup (batteries for every host and user)
   - `nixpkgs.nix` - Package sets for every host (unfree, `pkgs.unstable`, Home Manager using the host's pkgs)
   - `hosts/<host>/` - One aspect per host (`<host>.nix`: den host declaration, roles, hardware), plus its install guide
@@ -22,7 +22,7 @@ Hosts are built with [den](https://den.denful.dev), following the dendritic patt
 
 ## Feature Classification
 
-Features (`den/features/<category>/`) are categorized by **purpose**, not by implementation:
+Features (`modules/features/<category>/`) are categorized by **purpose**, not by implementation:
 
 - **shell**: Would you use it without a development project? (bat, fzf, fish, zellij)
 - **dev**: Requires a development project context (git, neovim, claude-code)
@@ -70,4 +70,4 @@ Features (`den/features/<category>/`) are categorized by **purpose**, not by imp
 ### WSL
 
 - Windows executables go in `programs.wslexe` (`home/wsl/wslexe/default.nix`, for now): `onWindowsFs` (Windows exe under `/mnt/[a-z]/`), `always`, and per-command `options`; never hard-code Windows paths
-- Claude Code settings are Nix attrsets (`den/features/dev/claude-code/_homeManager/settings/`); lists such as `permissions.allow` merge across modules
+- Claude Code settings are Nix attrsets (`modules/features/dev/claude-code/_homeManager/settings/`); lists such as `permissions.allow` merge across modules

@@ -57,7 +57,7 @@ sudo nixos-generate-config --no-filesystems --root /mnt
 cat /mnt/etc/nixos/hardware-configuration.nix
 ```
 
-Copy the output into `den/hosts/macbook/_hardware-configuration.nix`, then
+Copy the output into `modules/hosts/macbook/_hardware-configuration.nix`, then
 commit and push it from the desktop.
 
 ## Step 6: Prebuild the system on the desktop
@@ -102,5 +102,5 @@ or removable media** in Startup Security Utility. Secure Boot must stay at
 
 ### 1Password
 
-See [den/features/apps/1password/README.md](../../features/apps/1password/README.md)
+See [modules/features/apps/1password/README.md](../../features/apps/1password/README.md)
 for the manual GUI settings that must be enabled after first launch.

@@ -6,15 +6,15 @@ NixOS and Home Manager configuration for multiple platforms.
 
 | Host | Platform | Architecture | Description |
 |------|----------|-------------|-------------|
-| [`desktop`](den/hosts/desktop/) | NixOS | x86_64-linux | Standalone NixOS desktop |
-| [`wsl`](den/hosts/wsl/) | NixOS on WSL2 | x86_64-linux | WSL2 personal environment |
-| [`macbook`](den/hosts/macbook/) | NixOS | x86_64-linux | MacBook Pro 13" 2020 (Intel, T2) |
+| [`desktop`](modules/hosts/desktop/) | NixOS | x86_64-linux | Standalone NixOS desktop |
+| [`wsl`](modules/hosts/wsl/) | NixOS on WSL2 | x86_64-linux | WSL2 personal environment |
+| [`macbook`](modules/hosts/macbook/) | NixOS | x86_64-linux | MacBook Pro 13" 2020 (Intel, T2) |
 
 ## Repository Structure
 
 ```
 .
-├── den/               # den setup and every module (flake-parts modules)
+├── modules/           # every module (flake-parts modules, den aspects)
 │   ├── hosts/         # One aspect per host, with its install guide
 │   ├── users/         # The user (account, git identity)
 │   ├── roles/         # base, bare-metal, workstation, gaming
@@ -33,9 +33,9 @@ NixOS and Home Manager configuration for multiple platforms.
 
 See the README in each host directory:
 
-- [Desktop installation](den/hosts/desktop/README.md)
-- [MacBook installation](den/hosts/macbook/README.md)
-- [WSL2 installation](den/hosts/wsl/README.md)
+- [Desktop installation](modules/hosts/desktop/README.md)
+- [MacBook installation](modules/hosts/macbook/README.md)
+- [WSL2 installation](modules/hosts/wsl/README.md)
 
 After the first boot, clone the repository with ghq:
 
@@ -43,4 +43,4 @@ After the first boot, clone the repository with ghq:
 ghq get drop-stones/nix-config
 ```
 
-`nh` expects the local checkout at `~/ghq/github.com/drop-stones/nix-config` (see [den/features/dev/nh/nh.nix](den/features/dev/nh/nh.nix)).
+`nh` expects the local checkout at `~/ghq/github.com/drop-stones/nix-config` (see [modules/features/dev/nh/nh.nix](modules/features/dev/nh/nh.nix)).

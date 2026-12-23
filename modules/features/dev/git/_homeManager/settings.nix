@@ -1,6 +1,6 @@
 _: {
   # General, platform-agnostic git quality-of-life defaults. Identity and signing
-  # live in the user aspect (den/users/); delta-specific settings live under delta/.
+  # live in the user aspect (modules/users/); delta-specific settings live under delta/.
   programs.git.settings = {
     init.defaultBranch = "main";
 

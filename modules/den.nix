@@ -1,5 +1,5 @@
 # den: aspect-oriented host configurations (https://den.denful.dev).
-# Every file under den/ is a flake-parts module, loaded with import-tree;
+# Every file under modules/ is a flake-parts module, loaded with import-tree;
 # paths containing `/_` are skipped (modules that aspects import themselves).
 { den, inputs, ... }:
 {

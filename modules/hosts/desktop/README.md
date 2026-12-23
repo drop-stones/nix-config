@@ -32,7 +32,7 @@ sudo nixos-generate-config --no-filesystems --root /mnt
 cat /mnt/etc/nixos/hardware-configuration.nix
 ```
 
-Copy the output into `den/hosts/desktop/_hardware-configuration.nix` and commit it.
+Copy the output into `modules/hosts/desktop/_hardware-configuration.nix` and commit it.
 
 ## Step 4: Install
 
@@ -53,5 +53,5 @@ reboot
 
 ### 1Password
 
-See [den/features/apps/1password/README.md](../../features/apps/1password/README.md)
+See [modules/features/apps/1password/README.md](../../features/apps/1password/README.md)
 for the manual GUI settings that must be enabled after first launch.
