@@ -3,6 +3,7 @@
 {
   den.aspects.workstation.includes = with den.aspects; [
     # desktop
+    accountsservice
     niri
     dms
     fcitx5

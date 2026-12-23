@@ -2,6 +2,10 @@
 { den, ... }:
 {
   den.aspects.base.includes = with den.aspects; [
+    # system
+    locale
+    nix-settings
+
     # shell
     fish
     bat

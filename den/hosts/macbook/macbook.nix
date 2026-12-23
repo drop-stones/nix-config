@@ -1,0 +1,39 @@
+# macbook: MacBook Pro 13" 2020 (MacBookPro16,2: Intel, T2)
+{ den, inputs, ... }:
+{
+  den.hosts.x86_64-linux.macbook.users.drop-stones = { };
+
+  den.aspects.macbook = {
+    includes = with den.aspects; [
+      base
+      bare-metal
+      workstation
+      gaming
+    ];
+
+    nixos = {
+      imports = [
+        ./_hardware-configuration.nix
+        # Apple T2 support: patched kernel, audio, Wi-Fi/Bluetooth firmware
+        # and Touch Bar. See https://wiki.t2linux.org/
+        inputs.nixos-hardware.nixosModules.apple-t2
+      ];
+
+      disko.devices.disk.main.device = "/dev/nvme0n1";
+
+      # Fetches a macOS Recovery image from Apple at build time and extracts the
+      # Broadcom Wi-Fi/Bluetooth firmware from it
+      hardware.apple-t2.firmware.enable = true;
+
+      # Touch Bar via tiny-dfr (function/media keys)
+      hardware.apple.touchBar.enable = true;
+
+      # wpa_supplicant 2.11 breaks Wi-Fi on Broadcom chips
+      networking.networkmanager.wifi.backend = "iwd";
+
+      # The release this machine was first installed with. Never bump it on
+      # upgrades: it pins defaults of stateful data, not the package set.
+      system.stateVersion = "26.05";
+    };
+  };
+}

@@ -13,7 +13,7 @@ and (potentially) the 1Password CLI.
 | Autostart on graphical session | [`1password.nix`](./1password.nix) | NixOS |
 | `SSH_AUTH_SOCK` / `IdentityAgent` → 1Password agent | [`1password.nix`](./1password.nix) | NixOS |
 | Git commit signing via 1Password SSH key | [`den/users/drop-stones.nix`](../../../users/drop-stones.nix) | All |
-| WSL: bridge Linux `SSH_AUTH_SOCK` to the Windows 1Password agent (`wsl.ssh-agent`) | [`system/wsl/ssh.nix`](../../../../system/wsl/ssh.nix) | WSL |
+| WSL: bridge Linux `SSH_AUTH_SOCK` to the Windows 1Password agent (`wsl.ssh-agent`) | [`den/hosts/wsl/wsl.nix`](../../../hosts/wsl/wsl.nix) | WSL |
 | WSL: expose Windows `op-ssh-sign-wsl.exe` in WSL `PATH` | [`home/wsl/wslexe/default.nix`](../../../../home/wsl/wslexe/default.nix) | WSL |
 
 ## Manual GUI Setup (per device)

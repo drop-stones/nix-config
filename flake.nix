@@ -133,51 +133,33 @@
 
   outputs =
     inputs:
-    inputs.flake-parts.lib.mkFlake { inherit inputs; } (
-      let
-        localLib = import ./lib (
-          inputs
-          // {
-            inherit (inputs.nixpkgs) lib;
-            root = inputs.self.outPath;
-          }
-        );
-      in
-      {
-        imports = [
-          inputs.git-hooks.flakeModule
-          (inputs.import-tree ./den)
-        ];
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
+      # nixosConfigurations come from den (den/)
+      imports = [
+        inputs.git-hooks.flakeModule
+        (inputs.import-tree ./den)
+      ];
 
-        # Lets den/ modules use the custom lib during the den migration
-        _module.args.localLib = localLib;
+      systems = [ "x86_64-linux" ];
 
-        systems = [ "x86_64-linux" ];
-
-        # Custom Nix library (e.g. mkNixosHost), exported for downstream flakes
-        # that build hosts on top of this configuration. nixosConfigurations
-        # come from den (den/).
-        flake.lib = localLib;
-
-        perSystem =
-          { config, pkgs, ... }:
-          {
-            # Format + lint Nix on every commit. `nix develop` once per machine
-            # installs the git pre-commit hook; `nix flake check` runs the same checks.
-            pre-commit.settings.hooks = {
-              nixfmt.enable = true;
-              statix.enable = true;
-              deadnix.enable = true;
-            };
-
-            # `nix fmt`: format every Nix file in the repository with nixfmt
-            formatter = pkgs.nixfmt-tree;
-
-            devShells.default = pkgs.mkShell {
-              shellHook = config.pre-commit.installationScript;
-              buildInputs = config.pre-commit.settings.enabledPackages;
-            };
+      perSystem =
+        { config, pkgs, ... }:
+        {
+          # Format + lint Nix on every commit. `nix develop` once per machine
+          # installs the git pre-commit hook; `nix flake check` runs the same checks.
+          pre-commit.settings.hooks = {
+            nixfmt.enable = true;
+            statix.enable = true;
+            deadnix.enable = true;
           };
-      }
-    );
+
+          # `nix fmt`: format every Nix file in the repository with nixfmt
+          formatter = pkgs.nixfmt-tree;
+
+          devShells.default = pkgs.mkShell {
+            shellHook = config.pre-commit.installationScript;
+            buildInputs = config.pre-commit.settings.enabledPackages;
+          };
+        };
+    };
 }

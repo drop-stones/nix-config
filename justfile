@@ -2,8 +2,8 @@ set shell := ["fish", "-c"]
 
 # nh builds as the current user (substitution goes through the nix-daemon,
 # which has its own proxy on work machines) and elevates only to activate.
-# It picks the nixosConfigurations entry matching the hostname (see
-# hosts/*/hostname.nix).
+# It picks the nixosConfigurations entry matching the hostname, which den
+# sets from the host name (den/den.nix).
 
 # Interactive recipe picker (default).
 _default:

@@ -9,20 +9,16 @@ This is a NixOS and Home Manager configuration repository supporting multiple pl
 
 ## Repository Structure
 
-Hosts are built with [den](https://den.denful.dev) (migration in progress):
+Hosts are built with [den](https://den.denful.dev), following the dendritic pattern:
 
 - `den/` - Every file is a flake-parts module loaded with import-tree; paths containing `/_` are skipped
-  - `den.nix` - den setup
-  - `legacy-hosts.nix` - Declares the hosts and their roles; still builds each host's base from `hosts/`, `home/` and `system/`
-  - `roles/` - Role aspects that list the features a kind of host gets (base, workstation, gaming)
-  - `features/<category>/<feature>/` - One aspect per feature (`<feature>.nix`), with its NixOS and Home Manager modules in `_nixos/` and `_homeManager/`
-- `hosts/` - Host-specific configurations (desktop, wsl, macbook)
-- `home/` - Per-platform Home Manager base settings (common, nixos, wsl)
-- `system/` - Per-platform NixOS base settings (common, nixos, wsl)
-- `lib/` - Custom Nix library functions
-- `pkgs/` - Custom packages
-- `overlays/` - Nixpkgs overlays
-- `data/` - Per-user/platform data (username, homeDirectory, git config)
+  - `den.nix` - den setup (batteries for every host and user)
+  - `nixpkgs.nix` - Package sets for every host (unfree, `pkgs.unstable`, Home Manager using the host's pkgs)
+  - `hosts/<host>/` - One aspect per host (`<host>.nix`: den host declaration, roles, hardware), plus its install guide
+  - `users/` - The user (`den.users` entry and aspect: account, git identity)
+  - `roles/` - Role aspects that list the features a kind of host gets (base, bare-metal, workstation, gaming)
+  - `features/<category>/<feature>/` - One aspect per feature (`<feature>.nix`)
+- `home/wsl/wslexe/` - Transitional: the wslexe Home Manager settings, imported by the wsl host until the wslexe flake input lands
 
 ## Feature Classification
 
@@ -33,28 +29,29 @@ Features (`den/features/<category>/`) are categorized by **purpose**, not by imp
 - **apps**: GUI applications launched by the user (firefox, steam, 1password)
 - **desktop**: Desktop environment infrastructure (window manager, input method, theme)
 - **lang**: Programming language toolchains
+- **system**: OS base (boot, disk layout, locale, Nix settings)
+- **hardware**: Device support (bluetooth, firmware)
 
-## Platform System
+## Aspects
 
-- Automatic imports are done with `localLib.importModules ./. { host; platforms?; }`, which collects `*.nix` files and subdirectories containing a `default.nix`
-- Roles decide which features a host gets: every host includes `base`; nixos platform hosts also include `workstation` and `gaming` (`den/legacy-hosts.nix`)
-- A new feature is an aspect `den.aspects.<feature>` listed in a role's `includes`; it may set `nixos`, `homeManager`, or both
-- A standalone setting for one platform only goes in that platform's directory (e.g. `home/wsl/wl-clipboard.nix`)
-- Within a feature used by several platforms, every auto-importing `default.nix` forwards `host`, so subdirectories named after a known platform (`nixos`, `wsl`) are imported only when they match `host.platform`; shared config goes in a `common/` subdirectory
-- Hosts built outside this repository (e.g. the work host) use the exported `lib.mkNixosHost` and layer their own modules on top; keep this repository free of work-specific conditionals
+- A feature is an aspect `den.aspects.<feature>` listed in a role's `includes`; it may set `nixos`, `homeManager`, `user` (forwarded to `users.users.<name>`), or several
+- A small feature lives in its `<feature>.nix`; a larger one keeps its modules in `_nixos/` and `_homeManager/`, which the aspect imports with `inputs.import-tree`
+- A module that needs a flake input is a top-level module of the feature directory that adds to the aspect (`{ inputs, ... }: { den.aspects.<feature>.homeManager = ...; }`); lower-level modules get no specialArgs
+- Read context from den, not from module arguments: `host` (e.g. `host.wsl.enable`) and `user` (e.g. `user.userName`) in an aspect function or class module
+- WSL-only parts of a feature go in `_wsl/`, imported when `host.wsl.enable`
+- Packages not in nixpkgs live next to the feature that uses them (e.g. fish's `_pkgs/`), added by its overlay
 
 ## Nix Conventions
 
 ### Module Structure
 
-- For a `default.nix` that only auto-imports its directory, use `{ localLib, host, ... }: localLib.importModules ./. { inherit host; }`
 - Separate concerns into individual `.nix` files (e.g., `environment.nix`, `keybindings.nix`)
 - For config files, create a `config/` or `settings/` subdirectory
 
 ### Config File Management
 
 - Place raw config files (JSON, KDL, etc.) alongside `default.nix`
-- Use `localLib.concatConfig` for concatenating multiple config fragments
+- Concatenate config fragments with `lib.filesystem.listFilesRecursive` and `lib.concatMapStringsSep`
 - Use `xdg.configFile` for XDG-compliant applications
 - Use `home.file` for files that must be in `$HOME`
 
@@ -72,5 +69,5 @@ Features (`den/features/<category>/`) are categorized by **purpose**, not by imp
 
 ### WSL
 
-- Windows executables go in `programs.wslexe` (`home/wsl/wslexe/default.nix`): `onWindowsFs` (Windows exe under `/mnt/[a-z]/`), `always`, and per-command `options`; never hard-code Windows paths
-- Claude Code settings are Nix attrsets (`den/features/dev/claude-code/_homeManager/settings/`); lists such as `permissions.allow` merge across modules and downstream flakes
+- Windows executables go in `programs.wslexe` (`home/wsl/wslexe/default.nix`, for now): `onWindowsFs` (Windows exe under `/mnt/[a-z]/`), `always`, and per-command `options`; never hard-code Windows paths
+- Claude Code settings are Nix attrsets (`den/features/dev/claude-code/_homeManager/settings/`); lists such as `permissions.allow` merge across modules
