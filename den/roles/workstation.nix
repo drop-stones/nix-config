@@ -6,5 +6,6 @@
     dms
     flatpak
     den.aspects."1password"
+    bambu-studio
   ];
 }

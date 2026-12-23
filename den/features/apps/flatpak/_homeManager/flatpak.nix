@@ -1,7 +1,7 @@
 { nix-flatpak, ... }:
 {
   # Declarative user-level Flatpak management. Individual apps live
-  # in their own modules (e.g. modules/home/apps/bambu-studio/) and extend
+  # in their own modules (e.g. den/features/apps/bambu-studio/) and extend
   # services.flatpak.packages.
   imports = [ nix-flatpak.homeManagerModules.nix-flatpak ];
 
