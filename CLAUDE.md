@@ -1,6 +1,6 @@
 # Project Context
 
-This is a NixOS and Home Manager configuration repository supporting multiple platforms (NixOS, macOS, WSL2).
+This is a NixOS and Home Manager configuration repository supporting multiple platforms (NixOS, WSL2).
 
 ## Language
 
@@ -15,16 +15,16 @@ The repository is organized into three conceptual layers:
 2. **platform** — per-platform base settings and module enablement (`home/`, `system/`)
 3. **module** — reusable module library, basically platform-agnostic (`modules/`)
 
-- `hosts/` - Host-specific configurations (nixos, wsl, darwin)
-- `home/` - Per-platform Home Manager base settings and module enablement (common, nixos, darwin, wsl)
-- `system/` - Per-platform NixOS/darwin base settings and module enablement (common, nixos, darwin, wsl)
+- `hosts/` - Host-specific configurations (nixos, wsl, macbook)
+- `home/` - Per-platform Home Manager base settings and module enablement (common, nixos, wsl)
+- `system/` - Per-platform NixOS base settings and module enablement (common, nixos, wsl)
 - `modules/` - Reusable module library
   - `home/shell/` - Shell environment and terminal tools (fish, zellij, bat, fzf, etc.)
   - `home/dev/` - Development tools (git, neovim, claude-code, ssh, etc.)
   - `home/apps/` - GUI applications (firefox, alacritty, steam, 1password)
   - `home/desktop/` - Desktop environment (DMS, niri, fonts, theme, fcitx5, etc.)
   - `home/lang/` - Language toolchains (nix, rust, python, nodejs, etc.)
-  - `system/` - NixOS/darwin system modules (apps, desktop, dev, hardware)
+  - `system/` - NixOS system modules (apps, desktop, dev, hardware)
 - `lib/` - Custom Nix library functions
 - `pkgs/` - Custom packages
 - `overlays/` - Nixpkgs overlays
@@ -43,8 +43,8 @@ Modules are categorized by **purpose**, not by implementation:
 ## Platform System
 
 - Automatic imports are done with `localLib.importModules ./. { host; platforms?; }`, which collects `*.nix` files and subdirectories containing a `default.nix`
-- Every auto-importing `default.nix` (category-level ones included) forwards `host`, so subdirectories named after a known platform (`nixos`, `darwin`, `wsl`) are imported only when they match `host.platform`; shared config goes in a `common/` subdirectory
-- Pass `platforms = [ ... ]` to skip a module entirely unless `host.platform` is in the list (e.g. `fonts/` uses `[ "nixos" "darwin" ]`)
+- Every auto-importing `default.nix` (category-level ones included) forwards `host`, so subdirectories named after a known platform (`nixos`, `wsl`) are imported only when they match `host.platform`; shared config goes in a `common/` subdirectory
+- Pass `platforms = [ ... ]` to skip a module entirely unless `host.platform` is in the list (e.g. `firefox/` uses `[ "nixos" ]`)
 - Hosts built outside this repository (e.g. the work host) use the exported `lib.mkNixosHost` and layer their own modules on top; keep this repository free of work-specific conditionals
 
 ## Nix Conventions

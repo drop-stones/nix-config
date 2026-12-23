@@ -1,6 +1,6 @@
 # mkHostContext :: { inputs, hostDir, platform, system, hostOverrides? } -> ctx
 #
-# Internal helper shared by mkNixosHost and mkDarwinHost. Builds the
+# Internal helper used by mkNixosHost. Builds the
 # host attribute, specialArgs, and the module path lists shared by all
 # system builders. Lives under lib/internal/, so it is not exported on
 # localLib and is reached only by sibling lib functions.

@@ -2,7 +2,7 @@
 #
 # Build the module body for a directory that just auto-imports its children,
 # always forwarding `host` so that platform-named subdirectories (nixos,
-# darwin, wsl) are filtered consistently. Pass `platforms` to skip the whole
+# wsl) are filtered consistently. Pass `platforms` to skip the whole
 # module unless host.platform is in the list. Replaces the boilerplate:
 #   { localLib, ... }: { imports = localLib.listImports { dir = ./.; }; }
 # with:

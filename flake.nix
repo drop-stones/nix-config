@@ -1,5 +1,5 @@
 {
-  description = "drop-stones' nix configuration for NixOS/macOS/WSL2";
+  description = "drop-stones' nix configuration for NixOS/WSL2";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
@@ -13,12 +13,6 @@
     # WSL2
     nixos-wsl = {
       url = "github:nix-community/NixOS-WSL/release-26.11";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Darwin
-    nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -138,10 +132,7 @@
         inherit localLib;
       };
 
-      systems = [
-        "x86_64-linux"
-        "x86_64-darwin"
-      ];
+      systems = [ "x86_64-linux" ];
       forAllSystems = inputs.nixpkgs.lib.genAttrs systems;
 
       # Format + lint Nix on every commit. `nix develop` once per machine
@@ -167,9 +158,6 @@
         nixos = import ./hosts/nixos args;
         nixos-wsl = import ./hosts/wsl args;
         macbook = import ./hosts/macbook args;
-      };
-      darwinConfigurations = {
-        darwin = import ./hosts/darwin args;
       };
 
       checks = forAllSystems (system: {

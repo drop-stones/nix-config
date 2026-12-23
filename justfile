@@ -3,9 +3,7 @@ set shell := ["fish", "-c"]
 # nh builds as the current user (substitution goes through the nix-daemon,
 # which has its own proxy on work machines) and elevates only to activate.
 # It picks the nixosConfigurations entry matching the hostname (see
-# hosts/*/hostname.nix). nix-darwin has no nh module, so darwin keeps
-# darwin-rebuild.
-switch_cmd := if os() == "macos" { "darwin-rebuild switch --flake .#darwin" } else { "nh os switch ." }
+# hosts/*/hostname.nix).
 
 # Interactive recipe picker (default).
 _default:
@@ -20,17 +18,16 @@ setup-age-key profile="work":
 # Rebuild and switch system configuration. Extra args go to the command,
 # e.g. `just switch --hostname nixos-wsl` before the hostname matches.
 switch *args:
-    {{switch_cmd}} {{args}}
+    nh os switch . {{args}}
 
 # Update flake inputs. Pass an input name to update only that one.
 update input="":
     nix flake update {{input}}
 
-# Collect garbage now (on NixOS/WSL this also runs periodically via
-# programs.nh.clean). nh keeps the last 5 generations and anything from the
-# last <days> days; darwin has no nh, so it only deletes by age.
+# Collect garbage now (this also runs periodically via programs.nh.clean).
+# nh keeps the last 5 generations and anything from the last <days> days.
 gc days="14":
-    {{ if os() == "macos" { "sudo nix-collect-garbage --delete-older-than " + days + "d; and nix-collect-garbage --delete-older-than " + days + "d" } else { "nh clean all --keep 5 --keep-since " + days + "d" } }}
+    nh clean all --keep 5 --keep-since {{days}}d
 
 # Format all Nix files with nixfmt.
 fmt:

@@ -4,14 +4,13 @@
 # - includes *.nix files except default.nix
 # - includes subdirectories that contain default.nix
 # - when host is given, subdirectories named like a known platform
-#   (nixos, darwin, wsl) are kept only if they match host.platform;
+#   (nixos, wsl) are kept only if they match host.platform;
 #   non-matching platform dirs are skipped
 # - when platforms is given, returns [] unless host.platform is in the list
 { lib, ... }:
 let
   knownPlatforms = [
     "nixos"
-    "darwin"
     "wsl"
   ];
 in

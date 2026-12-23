@@ -7,11 +7,11 @@ and (potentially) the 1Password CLI.
 
 | Item | Location | Platforms |
 |------|----------|-----------|
-| Install 1Password GUI | [`1password-gui.nix`](./1password-gui.nix) | NixOS, darwin |
-| Enable system integration (`programs._1password`) | [`1password.nix`](./1password.nix) | NixOS, darwin |
+| Install 1Password GUI | [`1password-gui.nix`](./1password-gui.nix) | NixOS |
+| Enable system integration (`programs._1password`) | [`1password.nix`](./1password.nix) | NixOS |
 | polkit policy owner | [`../nixos/`](../nixos/) | NixOS |
 | Autostart on graphical session | [`modules/home/apps/1password/systemd.nix`](../../../../../modules/home/apps/1password/systemd.nix) | NixOS |
-| `SSH_AUTH_SOCK` / `IdentityAgent` → 1Password agent | [`modules/home/dev/ssh/{nixos,darwin}/1password.nix`](../../../../../modules/home/dev/ssh/) | NixOS, darwin |
+| `SSH_AUTH_SOCK` / `IdentityAgent` → 1Password agent | [`modules/home/dev/ssh/nixos/1password.nix`](../../../../../modules/home/dev/ssh/nixos/1password.nix) | NixOS |
 | Git commit signing via 1Password SSH key | [`data/git/*.nix`](../../../../../data/git/) | All |
 | WSL: bridge Linux `SSH_AUTH_SOCK` to the Windows 1Password agent (`wsl.ssh-agent`) | [`system/wsl/ssh.nix`](../../../../../system/wsl/ssh.nix) | WSL |
 | WSL: symlink Windows `op-ssh-sign-wsl.exe` into WSL `PATH` | [`modules/home/shell/fish/wsl/plugins/wslwrap/interactive.nix`](../../../../../modules/home/shell/fish/wsl/plugins/wslwrap/interactive.nix) | WSL |
@@ -22,7 +22,7 @@ The 1Password app stores its preferences in an integrity-protected file, so
 these settings cannot be managed declaratively and must be enabled by hand
 once per device.
 
-### NixOS / macOS
+### NixOS
 
 After installing and signing in to your 1Password account, open the app's
 **Settings** and enable:
@@ -33,8 +33,6 @@ After installing and signing in to your 1Password account, open the app's
 - **Browsers**
   - Connect to your installed browsers (then install the 1Password extension
     from the browser side as well)
-- **Updates** (macOS only)
-  - Disable "Install updates automatically" (Nix handles updates)
 
 ### WSL2
 
@@ -52,7 +50,7 @@ On the **WSL side**, no extra setup is required after `nixos-rebuild switch`.
 
 The CLI is not currently installed via Nix. If/when adding it:
 
-- NixOS / darwin: add `_1password-cli` to a home module
+- NixOS: add `_1password-cli` to a home module
 - WSL: install `op.exe` on the Windows side instead; the Linux `op` cannot
   authenticate against Windows-side 1Password
 
