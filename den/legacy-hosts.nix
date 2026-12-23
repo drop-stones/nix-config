@@ -48,7 +48,10 @@ in
       {
         # Roles by platform, as the module tree picks categories today;
         # features move from the module tree into roles as they become aspects
-        includes = lib.optionals (platform == "nixos") [
+        includes = [
+          den.aspects.base
+        ]
+        ++ lib.optionals (platform == "nixos") [
           den.aspects.workstation
           den.aspects.gaming
         ];
