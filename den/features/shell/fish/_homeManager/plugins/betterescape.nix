@@ -1,8 +1,13 @@
-{ pkgs, localLib, ... }:
+{ pkgs, ... }:
 {
   programs.fish = {
     # betterescape.fish: 🐟⎋ Vi-mode escape sequences for fish shell
-    plugins = [ (localLib.mkPlugin pkgs.fishPlugins.betterescape) ];
+    plugins = [
+      {
+        name = "betterescape.fish";
+        inherit (pkgs.fishPlugins.betterescape) src;
+      }
+    ];
 
     # settings
     interactiveShellInit = ''

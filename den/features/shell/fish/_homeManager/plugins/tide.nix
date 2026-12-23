@@ -1,7 +1,6 @@
 {
   pkgs,
   lib,
-  localLib,
   ...
 }:
 let
@@ -19,7 +18,12 @@ let
 in
 {
   # tide: 🌊 The ultimate Fish prompt
-  programs.fish.plugins = [ (localLib.mkPlugin pkgs.fishPlugins.tide) ];
+  programs.fish.plugins = [
+    {
+      name = "tide";
+      inherit (pkgs.fishPlugins.tide) src;
+    }
+  ];
 
   # configure tide after `nixos-rebuild switch`
   home.activation = {

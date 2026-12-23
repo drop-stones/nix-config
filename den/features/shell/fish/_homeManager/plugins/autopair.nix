@@ -1,4 +1,9 @@
-{ pkgs, localLib, ... }:
+{ pkgs, ... }:
 {
-  programs.fish.plugins = [ (localLib.mkPlugin pkgs.fishPlugins.autopair) ];
+  programs.fish.plugins = [
+    {
+      name = "autopair";
+      inherit (pkgs.fishPlugins.autopair) src;
+    }
+  ];
 }

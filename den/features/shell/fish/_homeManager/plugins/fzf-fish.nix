@@ -2,13 +2,17 @@
   pkgs,
   config,
   lib,
-  localLib,
   ...
 }:
 lib.mkIf config.programs.fzf.enable {
   programs.fish = {
     # fzf-fish: 🔍🐟 Fzf plugin for Fish
-    plugins = [ (localLib.mkPlugin pkgs.fishPlugins.fzf-fish) ];
+    plugins = [
+      {
+        name = "fzf.fish";
+        inherit (pkgs.fishPlugins.fzf-fish) src;
+      }
+    ];
 
     # fzf-fish settings
     interactiveShellInit = ''
