@@ -43,8 +43,9 @@ Modules are categorized by **purpose**, not by implementation:
 ## Platform System
 
 - Automatic imports are done with `localLib.importModules ./. { host; platforms?; }`, which collects `*.nix` files and subdirectories containing a `default.nix`
-- Every auto-importing `default.nix` (category-level ones included) forwards `host`, so subdirectories named after a known platform (`nixos`, `wsl`) are imported only when they match `host.platform`; shared config goes in a `common/` subdirectory
-- Pass `platforms = [ ... ]` to skip a module entirely unless `host.platform` is in the list (e.g. `firefox/` uses `[ "nixos" ]`)
+- Each platform picks whole module categories in `home/<platform>/modules.nix` and `system/<platform>/modules.nix` (e.g. wsl skips `apps` and `desktop`)
+- A standalone setting for one platform only goes in that platform's directory (e.g. `home/wsl/wl-clipboard.nix`)
+- Within a category used by several platforms, every auto-importing `default.nix` (category-level ones included) forwards `host`, so subdirectories named after a known platform (`nixos`, `wsl`) are imported only when they match `host.platform`; shared config goes in a `common/` subdirectory
 - Hosts built outside this repository (e.g. the work host) use the exported `lib.mkNixosHost` and layer their own modules on top; keep this repository free of work-specific conditionals
 
 ## Nix Conventions
