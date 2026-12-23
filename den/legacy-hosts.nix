@@ -8,6 +8,8 @@
   ...
 }:
 let
+  inherit (import ../data/user.nix) username;
+
   # host name -> platform
   hosts = {
     desktop = "nixos";
@@ -30,9 +32,33 @@ in
   den.hosts.x86_64-linux = lib.mapAttrs (name: platform: {
     instantiate =
       args: inputs.nixpkgs.lib.nixosSystem (args // { inherit (hostArgs name platform) specialArgs; });
+    users.${username}.classes = [
+      "user"
+      "homeManager"
+    ];
   }) hosts;
 
-  den.aspects = lib.mapAttrs (name: platform: {
-    nixos.imports = (hostArgs name platform).modules;
-  }) hosts;
+  den.aspects =
+    lib.mapAttrs (
+      name: platform:
+      let
+        a = hostArgs name platform;
+      in
+      {
+        nixos.imports = a.systemModules ++ [
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              extraSpecialArgs = a.specialArgs;
+            };
+          }
+        ];
+      }
+    ) hosts
+    // {
+      # The legacy home/ tree; each host passes its own `host` through
+      # extraSpecialArgs above
+      ${username}.homeManager.imports = [ ../home ];
+    };
 }

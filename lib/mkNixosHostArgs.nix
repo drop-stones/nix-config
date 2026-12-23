@@ -1,5 +1,5 @@
 # mkNixosHostArgs :: { inputs, hostDir, platform, system, hostOverrides? }
-#   -> { system, specialArgs, modules }
+#   -> { system, specialArgs, systemModules, homeModules, modules }
 #
 # The arguments lib.nixosSystem gets for a NixOS-flavored host (used for both
 # `nixos` and `wsl` platforms):
@@ -8,8 +8,10 @@
 #   `localLib`, `host`, `pkgs-unstable` and the raw flake inputs
 # - `host` is the per-user/platform data from data/, passed through
 #   `hostOverrides` (used by downstream flakes)
-# - imports system/, every module in `hostDir`, and home/ for the user
-# Shared by mkNixosHost and den-built hosts (den/) during the den migration.
+# - systemModules: system/ and every module in `hostDir`
+# - homeModules: home/, for the user's Home Manager configuration
+# - modules: systemModules plus the Home Manager wiring, for mkNixosHost
+# den-built hosts (den/) use the parts and let den wire Home Manager.
 { lib, home-manager, ... }@libInputs:
 {
   inputs,
@@ -31,22 +33,25 @@ let
     inherit host;
     pkgs-unstable = mkPkgs inputs.nixpkgs-unstable system;
   };
+  systemModules = [ (fromRoot "system") ] ++ listImports { dir = hostDir; };
+  homeModules = [ (fromRoot "home") ];
 in
 {
-  inherit system specialArgs;
+  inherit
+    system
+    specialArgs
+    systemModules
+    homeModules
+    ;
 
-  modules = [
-    (fromRoot "system")
-  ]
-  ++ listImports { dir = hostDir; }
-  ++ [
+  modules = systemModules ++ [
     home-manager.nixosModules.home-manager
     {
       home-manager = {
         useGlobalPkgs = true;
         useUserPackages = true;
         extraSpecialArgs = specialArgs;
-        users.${host.user.username}.imports = [ (fromRoot "home") ];
+        users.${host.user.username}.imports = homeModules;
       };
     }
   ];
