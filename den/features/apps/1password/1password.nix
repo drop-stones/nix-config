@@ -16,9 +16,18 @@
       };
 
     homeManager =
-      { pkgs, osConfig, ... }:
+      {
+        config,
+        pkgs,
+        osConfig,
+        ...
+      }:
       {
         home.packages = [ pkgs._1password-cli ];
+
+        # SSH keys come from the 1Password agent
+        programs.ssh.settings."*".IdentityAgent = "~/.1password/agent.sock";
+        home.sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/.1password/agent.sock";
 
         # Start the GUI (tray) with the graphical session
         systemd.user.services."1password" = {
