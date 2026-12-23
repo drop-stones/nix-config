@@ -1,5 +1,6 @@
+{ inputs, ... }:
 {
   den.aspects.fonts = {
-    nixos.imports = [ ./_nixos ];
+    nixos.imports = [ (inputs.import-tree ./_nixos) ];
   };
 }

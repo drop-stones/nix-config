@@ -1,5 +1,6 @@
+{ inputs, ... }:
 {
   den.aspects.github-cli = {
-    homeManager.imports = [ ./_homeManager ];
+    homeManager.imports = [ (inputs.import-tree ./_homeManager) ];
   };
 }

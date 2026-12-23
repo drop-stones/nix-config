@@ -1,5 +1,6 @@
+{ inputs, ... }:
 {
   den.aspects.podman = {
-    nixos.imports = [ ./_nixos ];
+    nixos.imports = [ (inputs.import-tree ./_nixos) ];
   };
 }

@@ -1,5 +1,6 @@
+{ inputs, ... }:
 {
   den.aspects.fcitx5 = {
-    homeManager.imports = [ ./_homeManager ];
+    homeManager.imports = [ (inputs.import-tree ./_homeManager) ];
   };
 }

@@ -1,5 +1,6 @@
 # Jump to a ghq repository picked with fzf (Ctrl+]; Ctrl+G is zellij's)
-_: {
+{ lib, ... }:
+{
   programs.fish = {
     functions.ghq-cd = ''
       set -l root (ghq root)
@@ -9,7 +10,8 @@ _: {
       commandline -f repaint
     '';
 
-    interactiveShellInit = ''
+    # After fish_vi_key_bindings (order 1100), which resets key bindings
+    interactiveShellInit = lib.mkOrder 1200 ''
       bind -M default ctrl-] ghq-cd
       bind -M insert ctrl-] ghq-cd
     '';

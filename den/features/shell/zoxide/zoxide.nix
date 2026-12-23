@@ -1,5 +1,6 @@
+{ inputs, ... }:
 {
   den.aspects.zoxide = {
-    homeManager.imports = [ ./_homeManager ];
+    homeManager.imports = [ (inputs.import-tree ./_homeManager) ];
   };
 }

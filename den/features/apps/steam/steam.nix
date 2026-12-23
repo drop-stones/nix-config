@@ -1,7 +1,8 @@
 # Steam: games, GameMode and controller support
+{ inputs, ... }:
 {
   den.aspects.steam = {
-    nixos.imports = [ ./_nixos ];
-    homeManager.imports = [ ./_homeManager ];
+    nixos.imports = [ (inputs.import-tree ./_nixos) ];
+    homeManager.imports = [ (inputs.import-tree ./_homeManager) ];
   };
 }

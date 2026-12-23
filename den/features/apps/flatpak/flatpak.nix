@@ -1,7 +1,8 @@
 # Flatpak: runtime and declarative app installs (nix-flatpak)
+{ inputs, ... }:
 {
   den.aspects.flatpak = {
-    nixos.imports = [ ./_nixos ];
-    homeManager.imports = [ ./_homeManager ];
+    nixos.imports = [ (inputs.import-tree ./_nixos) ];
+    homeManager.imports = [ (inputs.import-tree ./_homeManager) ];
   };
 }
