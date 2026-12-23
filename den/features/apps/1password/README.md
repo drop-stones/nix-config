@@ -7,10 +7,10 @@ and (potentially) the 1Password CLI.
 
 | Item | Location | Platforms |
 |------|----------|-----------|
-| Install 1Password GUI | [`1password-gui.nix`](./1password-gui.nix) | NixOS |
+| Install 1Password GUI and CLI | [`1password.nix`](./1password.nix) | NixOS |
 | Enable system integration (`programs._1password`) | [`1password.nix`](./1password.nix) | NixOS |
-| polkit policy owner | [`1password-gui.nix`](./1password-gui.nix) | NixOS |
-| Autostart on graphical session | [`modules/home/apps/1password/systemd.nix`](../../../../modules/home/apps/1password/systemd.nix) | NixOS |
+| polkit policy owner | [`1password.nix`](./1password.nix) | NixOS |
+| Autostart on graphical session | [`1password.nix`](./1password.nix) | NixOS |
 | `SSH_AUTH_SOCK` / `IdentityAgent` → 1Password agent | [`modules/home/dev/ssh/nixos/1password.nix`](../../../../modules/home/dev/ssh/nixos/1password.nix) | NixOS |
 | Git commit signing via 1Password SSH key | [`data/git/*.nix`](../../../../data/git/) | All |
 | WSL: bridge Linux `SSH_AUTH_SOCK` to the Windows 1Password agent (`wsl.ssh-agent`) | [`system/wsl/ssh.nix`](../../../../system/wsl/ssh.nix) | WSL |
@@ -48,9 +48,7 @@ On the **WSL side**, no extra setup is required after `nixos-rebuild switch`.
 
 ## 1Password CLI (`op`)
 
-The CLI is not currently installed via Nix. If/when adding it:
-
-- NixOS: add `_1password-cli` to a home module
+- NixOS: installed with the GUI ([`1password.nix`](./1password.nix))
 - WSL: install `op.exe` on the Windows side instead; the Linux `op` cannot
   authenticate against Windows-side 1Password
 

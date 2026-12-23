@@ -2,6 +2,7 @@
 # home/), which still expects its specialArgs. Hosts leave this bridge as
 # their features move into aspects.
 {
+  den,
   inputs,
   localLib,
   lib,
@@ -45,6 +46,10 @@ in
         a = hostArgs name platform;
       in
       {
+        # Hosts on the nixos platform are workstations; their features move
+        # from the module tree into the role as they become aspects
+        includes = lib.optional (platform == "nixos") den.aspects.workstation;
+
         nixos.imports = a.systemModules ++ [
           {
             home-manager = {

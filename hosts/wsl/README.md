@@ -33,5 +33,5 @@ sudo nixos-rebuild switch --flake "github:drop-stones/nix-config#wsl"
 ### 1Password (Windows side)
 
 WSL reuses the Windows-side 1Password for SSH agent and Git commit signing.
-See [modules/system/apps/1password/README.md](../../modules/system/apps/1password/README.md)
+See [den/features/apps/1password/README.md](../../den/features/apps/1password/README.md)
 for the required Windows-side settings.
