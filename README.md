@@ -8,6 +8,7 @@ NixOS and Home Manager configuration for multiple platforms.
 |------|----------|-------------|-------------|
 | [`nixos`](hosts/nixos/) | NixOS | x86_64-linux | Standalone NixOS desktop |
 | [`nixos-wsl`](hosts/wsl/) | NixOS on WSL2 | x86_64-linux | WSL2 personal environment |
+| [`macbook`](hosts/macbook/) | NixOS | x86_64-linux | MacBook Pro 13" 2020 (Intel, T2) |
 | [`darwin`](hosts/darwin/) | macOS (nix-darwin) | x86_64-darwin | Intel Mac |
 
 ## Repository Structure
@@ -37,6 +38,7 @@ See the README in each host directory:
 
 - [NixOS installation](hosts/nixos/README.md)
 - [macOS (darwin) installation](hosts/darwin/README.md)
+- [MacBook installation](hosts/macbook/README.md)
 - [WSL2 installation](hosts/wsl/README.md)
 
 After the first boot, clone the repository with ghq:

@@ -22,6 +22,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Hardware quirks (Apple T2 for the macbook host)
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Declarative disk prtitioning
     disko = {
       url = "github:nix-community/disko";
@@ -160,6 +166,7 @@
       nixosConfigurations = {
         nixos = import ./hosts/nixos args;
         nixos-wsl = import ./hosts/wsl args;
+        macbook = import ./hosts/macbook args;
       };
       darwinConfigurations = {
         darwin = import ./hosts/darwin args;
