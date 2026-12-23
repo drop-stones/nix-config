@@ -64,6 +64,22 @@
         "type": "github"
       }
     },
+    "den": {
+      "locked": {
+        "lastModified": 1797622111,
+        "narHash": "sha256-/bGNvKsAc9g3Zywp/q3qi8twc+caEyt6nmi4BIE5nw0=",
+        "owner": "denful",
+        "repo": "den",
+        "rev": "e57f32c11b4caf37611dbd7b215699a7efe1c225",
+        "type": "github"
+      },
+      "original": {
+        "owner": "denful",
+        "ref": "v0.21.0",
+        "repo": "den",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -251,6 +267,21 @@
         "url": "https://github.com/drop-stones/im-switch.zellij/releases/latest/download/im-switch.wasm"
       }
     },
+    "import-tree": {
+      "locked": {
+        "lastModified": 1788467110,
+        "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
+        "owner": "denful",
+        "repo": "import-tree",
+        "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
+        "type": "github"
+      },
+      "original": {
+        "owner": "denful",
+        "repo": "import-tree",
+        "type": "github"
+      }
+    },
     "initcache-fish": {
       "flake": false,
       "locked": {
@@ -416,6 +447,7 @@
       "inputs": {
         "betterescape-fish": "betterescape-fish",
         "claude-plugins-official": "claude-plugins-official",
+        "den": "den",
         "disko": "disko",
         "dms": "dms",
         "dms-greeter": "dms-greeter",
@@ -423,6 +455,7 @@
         "git-hooks": "git-hooks",
         "home-manager": "home-manager",
         "im-switch-wasm": "im-switch-wasm",
+        "import-tree": "import-tree",
         "initcache-fish": "initcache-fish",
         "mattpocock-skills": "mattpocock-skills",
         "nix-flatpak": "nix-flatpak",

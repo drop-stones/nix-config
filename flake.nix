@@ -11,6 +11,13 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
 
+    # den: aspect-oriented host configurations (den/). 0.x: minor releases
+    # can break, so pin a tag and read the release notes before bumping.
+    den.url = "github:denful/den/v0.21.0";
+
+    # Loads every module under a directory (used for den/)
+    import-tree.url = "github:denful/import-tree";
+
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs"; # same version with inputs.nixpkgs
@@ -140,7 +147,13 @@
         };
       in
       {
-        imports = [ inputs.git-hooks.flakeModule ];
+        imports = [
+          inputs.git-hooks.flakeModule
+          (inputs.import-tree ./den)
+        ];
+
+        # Lets den/ modules use the custom lib during the den migration
+        _module.args.localLib = localLib;
 
         systems = [ "x86_64-linux" ];
 
@@ -152,7 +165,7 @@
           nixosConfigurations = {
             desktop = import ./hosts/desktop args;
             wsl = import ./hosts/wsl args;
-            macbook = import ./hosts/macbook args;
+            # macbook: built by den (den/hosts/macbook.nix)
           };
         };
 
