@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
   boot = {
     loader = {
@@ -11,7 +11,8 @@
       efi.canTouchEfiVariables = true;
     };
 
-    # use latest linux kernel
-    kernelPackages = pkgs.linuxPackages_latest;
+    # use latest linux kernel; hosts with a patched kernel (e.g. apple-t2)
+    # override it
+    kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
   };
 }
