@@ -1,11 +1,12 @@
-{ claude-plugins-official, mattpocock-skills, ... }:
+# Skills and plugins from flake inputs
+{ inputs, ... }:
 let
-  mattpocock = "${mattpocock-skills}/skills";
+  mattpocock = "${inputs.mattpocock-skills}/skills";
 in
 {
-  programs.claude-code = {
+  den.aspects.claude-code.homeManager.programs.claude-code = {
     # /revise-claude-md and the claude-md-improver skill
-    plugins.claude-md-management = "${claude-plugins-official}/plugins/claude-md-management";
+    plugins.claude-md-management = "${inputs.claude-plugins-official}/plugins/claude-md-management";
 
     skills = {
       # /grill-me delegates to the grilling skill, so both are required
