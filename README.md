@@ -14,6 +14,7 @@ NixOS and Home Manager configuration for multiple platforms.
 
 ```
 .
+├── den/             # den host declarations and aspects (flake-parts modules)
 ├── hosts/           # Host-specific configurations
 ├── home/            # Per-platform Home Manager base settings (common, nixos, wsl)
 ├── system/          # Per-platform NixOS base settings (common, nixos, wsl)

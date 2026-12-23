@@ -142,9 +142,6 @@
             root = inputs.self.outPath;
           }
         );
-        args = inputs // {
-          inherit localLib;
-        };
       in
       {
         imports = [
@@ -157,17 +154,10 @@
 
         systems = [ "x86_64-linux" ];
 
-        flake = {
-          # Custom Nix library (e.g. mkNixosHost), exported for downstream flakes
-          # that build hosts on top of this configuration.
-          lib = localLib;
-
-          nixosConfigurations = {
-            desktop = import ./hosts/desktop args;
-            wsl = import ./hosts/wsl args;
-            # macbook: built by den (den/hosts/macbook.nix)
-          };
-        };
+        # Custom Nix library (e.g. mkNixosHost), exported for downstream flakes
+        # that build hosts on top of this configuration. nixosConfigurations
+        # come from den (den/).
+        flake.lib = localLib;
 
         perSystem =
           { config, pkgs, ... }:
