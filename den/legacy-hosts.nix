@@ -46,9 +46,12 @@ in
         a = hostArgs name platform;
       in
       {
-        # Hosts on the nixos platform are workstations; their features move
-        # from the module tree into the role as they become aspects
-        includes = lib.optional (platform == "nixos") den.aspects.workstation;
+        # Roles by platform, as the module tree picks categories today;
+        # features move from the module tree into roles as they become aspects
+        includes = lib.optionals (platform == "nixos") [
+          den.aspects.workstation
+          den.aspects.gaming
+        ];
 
         nixos.imports = a.systemModules ++ [
           {
