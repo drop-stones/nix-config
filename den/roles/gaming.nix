@@ -1,5 +1,8 @@
 # Gaming: Steam and friends
 { den, ... }:
 {
-  den.aspects.gaming.includes = [ den.aspects.steam ];
+  den.aspects.gaming.includes = with den.aspects; [
+    steam
+    wine
+  ];
 }
