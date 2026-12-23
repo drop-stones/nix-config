@@ -5,7 +5,7 @@
 # `nixos` and `wsl` platforms):
 # - `inputs` is the host file's args (flake inputs + localLib); it is
 #   forwarded as specialArgs, to Home Manager too, so modules can receive
-#   `localLib`, `host`, `pkgs-unstable` and the raw flake inputs
+#   `localLib`, `host` and the raw flake inputs
 # - `host` is the per-user/platform data from data/, passed through
 #   `hostOverrides` (used by downstream flakes)
 # - systemModules: system/ and every module in `hostDir`
@@ -23,7 +23,6 @@
 let
   fromRoot = import ./fromRoot.nix libInputs;
   listImports = import ./internal/listImports.nix libInputs;
-  mkPkgs = import ./internal/mkPkgs.nix libInputs;
 
   baseData = import (fromRoot "data") { inherit lib; } platform;
   host = (hostOverrides baseData) // {
@@ -31,7 +30,6 @@ let
   };
   specialArgs = inputs // {
     inherit host;
-    pkgs-unstable = mkPkgs inputs.nixpkgs-unstable system;
   };
   systemModules = [ (fromRoot "system") ] ++ listImports { dir = hostDir; };
   homeModules = [ (fromRoot "home") ];
