@@ -5,6 +5,12 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    # Flake framework: module system for flake outputs
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs"; # same version with inputs.nixpkgs
@@ -120,58 +126,55 @@
 
   outputs =
     inputs:
-    let
-      localLib = import ./lib (
-        inputs
-        // {
-          inherit (inputs.nixpkgs) lib;
-          root = inputs.self.outPath;
-        }
-      );
-      args = inputs // {
-        inherit localLib;
-      };
-
-      systems = [ "x86_64-linux" ];
-      forAllSystems = inputs.nixpkgs.lib.genAttrs systems;
-
-      # Format + lint Nix on every commit. `nix develop` once per machine
-      # installs the git pre-commit hook; `nix flake check` runs the same checks.
-      preCommit = forAllSystems (
-        system:
-        inputs.git-hooks.lib.${system}.run {
-          src = ./.;
-          hooks = {
-            nixfmt.enable = true;
-            statix.enable = true;
-            deadnix.enable = true;
-          };
-        }
-      );
-    in
-    {
-      # Custom Nix library (e.g. mkNixosHost), exported for downstream flakes
-      # that build hosts on top of this configuration.
-      lib = localLib;
-
-      nixosConfigurations = {
-        desktop = import ./hosts/desktop args;
-        wsl = import ./hosts/wsl args;
-        macbook = import ./hosts/macbook args;
-      };
-
-      checks = forAllSystems (system: {
-        pre-commit = preCommit.${system};
-      });
-
-      # `nix fmt`: format every Nix file in the repository with nixfmt
-      formatter = forAllSystems (system: inputs.nixpkgs.legacyPackages.${system}.nixfmt-tree);
-
-      devShells = forAllSystems (system: {
-        default = inputs.nixpkgs.legacyPackages.${system}.mkShell {
-          inherit (preCommit.${system}) shellHook;
-          buildInputs = preCommit.${system}.enabledPackages;
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } (
+      let
+        localLib = import ./lib (
+          inputs
+          // {
+            inherit (inputs.nixpkgs) lib;
+            root = inputs.self.outPath;
+          }
+        );
+        args = inputs // {
+          inherit localLib;
         };
-      });
-    };
+      in
+      {
+        imports = [ inputs.git-hooks.flakeModule ];
+
+        systems = [ "x86_64-linux" ];
+
+        flake = {
+          # Custom Nix library (e.g. mkNixosHost), exported for downstream flakes
+          # that build hosts on top of this configuration.
+          lib = localLib;
+
+          nixosConfigurations = {
+            desktop = import ./hosts/desktop args;
+            wsl = import ./hosts/wsl args;
+            macbook = import ./hosts/macbook args;
+          };
+        };
+
+        perSystem =
+          { config, pkgs, ... }:
+          {
+            # Format + lint Nix on every commit. `nix develop` once per machine
+            # installs the git pre-commit hook; `nix flake check` runs the same checks.
+            pre-commit.settings.hooks = {
+              nixfmt.enable = true;
+              statix.enable = true;
+              deadnix.enable = true;
+            };
+
+            # `nix fmt`: format every Nix file in the repository with nixfmt
+            formatter = pkgs.nixfmt-tree;
+
+            devShells.default = pkgs.mkShell {
+              shellHook = config.pre-commit.installationScript;
+              buildInputs = config.pre-commit.settings.enabledPackages;
+            };
+          };
+      }
+    );
 }
