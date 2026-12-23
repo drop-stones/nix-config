@@ -46,8 +46,7 @@ in
         a = hostArgs name platform;
       in
       {
-        # Roles by platform, as the module tree picks categories today;
-        # features move from the module tree into roles as they become aspects
+        # Roles by platform: wsl has no desktop, so it gets only the base role
         includes = [
           den.aspects.base
         ]

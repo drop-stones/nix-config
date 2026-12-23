@@ -2,10 +2,22 @@
 { den, ... }:
 {
   den.aspects.workstation.includes = with den.aspects; [
+    # desktop
     niri
     dms
-    flatpak
+    fcitx5
+    fonts
+    theme
+    xwayland-satellite
+    networkmanager
+    bluetooth
+
+    # apps
     den.aspects."1password"
+    alacritty
     bambu-studio
+    chatgpt
+    firefox
+    flatpak
   ];
 }

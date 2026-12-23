@@ -14,18 +14,17 @@ NixOS and Home Manager configuration for multiple platforms.
 
 ```
 .
-├── den/             # den host declarations and aspects (flake-parts modules)
-├── hosts/           # Host-specific configurations
-├── home/            # Per-platform Home Manager base settings (common, nixos, wsl)
-├── system/          # Per-platform NixOS base settings (common, nixos, wsl)
-├── modules/         # Reusable module library
-│   ├── home/
-│   │   ├── shell/   # Shell and terminal tools (fish, zellij, bat, fzf, ...)
-│   │   ├── dev/     # Development tools (git, neovim, claude-code, ...)
-│   │   ├── apps/    # GUI applications (firefox, alacritty, 1password, ...)
-│   │   ├── desktop/ # Desktop environment (niri, fonts, theme, fcitx5, ...)
-│   │   └── lang/    # Language toolchains (nix, rust, python, nodejs, ...)
-│   └── system/      # NixOS system modules (apps, desktop, dev)
+├── den/               # den setup, hosts, roles and features (flake-parts modules)
+│   ├── roles/         # base, workstation, gaming
+│   └── features/
+│       ├── shell/     # Shell and terminal tools (fish, zellij, bat, fzf, ...)
+│       ├── dev/       # Development tools (git, neovim, claude-code, ...)
+│       ├── apps/      # GUI applications (firefox, alacritty, 1password, ...)
+│       ├── desktop/   # Desktop environment (niri, dms, fonts, fcitx5, ...)
+│       └── lang/      # Language toolchains (nix, rust, python, nodejs, ...)
+├── hosts/             # Host-specific configurations
+├── home/              # Per-platform Home Manager base settings (common, nixos, wsl)
+├── system/            # Per-platform NixOS base settings (common, nixos, wsl)
 ├── lib/             # Custom Nix library functions
 ├── pkgs/            # Custom packages
 ├── overlays/        # Nixpkgs overlays
@@ -46,7 +45,7 @@ After the first boot, clone the repository with ghq:
 ghq get drop-stones/nix-config
 ```
 
-`nh` expects the local checkout at `~/ghq/github.com/drop-stones/nix-config` (see [modules/system/dev/nh/nh.nix](modules/system/dev/nh/nh.nix)).
+`nh` expects the local checkout at `~/ghq/github.com/drop-stones/nix-config` (see [den/features/dev/nh/_nixos/nh.nix](den/features/dev/nh/_nixos/nh.nix)).
 
 ## Downstream Flakes
 
