@@ -45,7 +45,7 @@ After the first boot, clone the repository with ghq:
 ghq get drop-stones/nix-config
 ```
 
-`nh` expects the local checkout at `~/ghq/github.com/drop-stones/nix-config` (see [den/features/dev/nh/_nixos/nh.nix](den/features/dev/nh/_nixos/nh.nix)).
+`nh` expects the local checkout at `~/ghq/github.com/drop-stones/nix-config` (see [den/features/dev/nh/nh.nix](den/features/dev/nh/nh.nix)).
 
 ## Downstream Flakes
 

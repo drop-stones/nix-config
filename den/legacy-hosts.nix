@@ -31,6 +31,8 @@ let
 in
 {
   den.hosts.x86_64-linux = lib.mapAttrs (name: platform: {
+    # den's wsl battery: imports NixOS-WSL and lets aspects read host.wsl.enable
+    wsl.enable = platform == "wsl";
     instantiate =
       args: inputs.nixpkgs.lib.nixosSystem (args // { inherit (hostArgs name platform) specialArgs; });
     users.${username}.classes = [

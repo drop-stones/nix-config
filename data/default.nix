@@ -1,4 +1,3 @@
-{ lib }: platform: {
-  git = import ./git { inherit lib; } platform;
+_: _platform: {
   user = import ./user.nix;
 }
