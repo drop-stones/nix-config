@@ -17,7 +17,24 @@
         nixfmt.enable = true;
         statix.enable = true;
         deadnix.enable = true;
+
+        # Regenerate flake.nix from the flake-file options; like a formatter,
+        # the commit fails when that changes it (stage flake.nix and retry)
+        flake-file = {
+          enable = true;
+          name = "flake-file";
+          entry = "nix run .#write-flake";
+          files = "\\.nix$";
+          pass_filenames = false;
+        };
       };
+
+      # `nix flake check` runs the hooks except flake-file, whose job its own
+      # check-flake-file does
+      # (git-hooks' own check would run it in the build sandbox, where nix
+      # cannot run)
+      pre-commit.check.enable = false;
+      checks.pre-commit = config.pre-commit.settings.run.overrideAttrs { SKIP = "flake-file"; };
 
       # `nix fmt`: format every Nix file in the repository with nixfmt
       formatter = pkgs.nixfmt-tree;
