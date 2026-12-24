@@ -20,7 +20,6 @@ Hosts are built with [den](https://den.denful.dev), following the dendritic patt
   - `users/` - The user (`den.users` entry and aspect: account, git identity)
   - `roles/` - Role aspects that list the features a kind of host gets (base, bare-metal, workstation, gaming)
   - `features/<category>/<feature>/` - One aspect per feature (`<feature>.nix`)
-- `home/wsl/wslexe/` - Transitional: the wslexe Home Manager settings, imported by the wsl host until the wslexe flake input lands
 
 ## Feature Classification
 
@@ -78,5 +77,5 @@ Features (`modules/features/<category>/`) are categorized by **purpose**, not by
 
 ### WSL
 
-- Windows executables go in `programs.wslexe` (`home/wsl/wslexe/default.nix`, for now): `onWindowsFs` (Windows exe under `/mnt/[a-z]/`), `always`, and per-command `options`; never hard-code Windows paths
+- Windows executables go in `programs.wslexe` ([wslexe](https://github.com/drop-stones/wslexe)), all listed in `modules/hosts/wsl/wslexe.nix`: `onWindowsFs` (Windows exe under `/mnt/[a-z]/`), `always`, and per-command `options`; never hard-code Windows paths
 - Claude Code settings are Nix attrsets (`modules/features/dev/claude-code/_homeManager/settings/`); lists such as `permissions.allow` merge across modules

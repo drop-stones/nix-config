@@ -79,6 +79,13 @@
       url = "git+ssh://git@github.com/drop-stones/wallpapers";
       flake = false;
     };
+    wslexe = {
+      url = "github:drop-stones/wslexe";
+      inputs = {
+        home-manager.follows = "home-manager";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
     wslwrap-fish = {
       url = "github:drop-stones/wslwrap.fish";
       flake = false;

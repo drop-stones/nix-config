@@ -14,7 +14,7 @@ and (potentially) the 1Password CLI.
 | `SSH_AUTH_SOCK` / `IdentityAgent` → 1Password agent | [`1password.nix`](./1password.nix) | NixOS |
 | Git commit signing via 1Password SSH key | [`modules/users/drop-stones.nix`](../../../users/drop-stones.nix) | All |
 | WSL: bridge Linux `SSH_AUTH_SOCK` to the Windows 1Password agent (`wsl.ssh-agent`) | [`modules/hosts/wsl/wsl.nix`](../../../hosts/wsl/wsl.nix) | WSL |
-| WSL: expose Windows `op-ssh-sign-wsl.exe` in WSL `PATH` | [`home/wsl/wslexe/default.nix`](../../../../home/wsl/wslexe/default.nix) | WSL |
+| WSL: expose Windows `op-ssh-sign-wsl.exe` in WSL `PATH` | [`modules/hosts/wsl/wslexe.nix`](../../../hosts/wsl/wslexe.nix) | WSL |
 
 ## Manual GUI Setup (per device)
 

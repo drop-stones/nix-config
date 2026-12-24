@@ -1,7 +1,6 @@
 # wsl: NixOS on WSL2 (den's wsl battery imports NixOS-WSL)
 {
   den,
-  inputs,
   lib,
   ...
 }:
@@ -49,12 +48,6 @@
           publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl";
         };
 
-        # Transitional: wslexe's module (home/wsl/wslexe) takes the wslexe
-        # flake input as an argument
-        home-manager.extraSpecialArgs = lib.optionalAttrs (inputs ? wslexe) {
-          inherit (inputs) wslexe;
-        };
-
         # The release this machine was first installed with. Never bump it on
         # upgrades: it pins defaults of stateful data, not the package set.
         system.stateVersion = "26.05";
@@ -63,8 +56,6 @@
     homeManager =
       { pkgs, ... }:
       {
-        imports = [ ../../../home/wsl/wslexe ];
-
         home.packages = [
           # wl-clipboard: Command-line copy/paste utilities for Wayland
           pkgs.wl-clipboard

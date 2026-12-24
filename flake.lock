@@ -482,6 +482,7 @@
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nvim-config": "nvim-config",
         "wallpapers": "wallpapers",
+        "wslexe": "wslexe",
         "wslwrap-fish": "wslwrap-fish",
         "zellij-dispatch-wasm": "zellij-dispatch-wasm",
         "zellij-hud-wasm": "zellij-hud-wasm",
@@ -502,6 +503,29 @@
       "original": {
         "type": "git",
         "url": "ssh://git@github.com/drop-stones/wallpapers"
+      }
+    },
+    "wslexe": {
+      "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798111531,
+        "narHash": "sha256-AyzQluDSER/+ykcrh+VCAbAw1Ynu3Sztc41v2dwNX3I=",
+        "owner": "drop-stones",
+        "repo": "wslexe",
+        "rev": "2d67cfdca853aaf4c72201e5933dba91fb8420a8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "drop-stones",
+        "repo": "wslexe",
+        "type": "github"
       }
     },
     "wslwrap-fish": {
