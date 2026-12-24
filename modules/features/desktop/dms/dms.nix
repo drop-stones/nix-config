@@ -15,12 +15,6 @@
       url = "github:duxlabs-dev/dux-greeter/stable-2.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # Used by day-night-wallpaper/ and greeter-wallpaper/
-    wallpapers = {
-      url = "git+ssh://git@github.com/drop-stones/wallpapers";
-      flake = false;
-    };
   };
 
   den.aspects.dms = {
