@@ -134,32 +134,9 @@
   outputs =
     inputs:
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
-      # nixosConfigurations come from den (modules/)
-      imports = [
-        inputs.git-hooks.flakeModule
-        (inputs.import-tree ./modules)
-      ];
+      # nixosConfigurations come from den, dev tooling from devshell.nix (modules/)
+      imports = [ (inputs.import-tree ./modules) ];
 
       systems = [ "x86_64-linux" ];
-
-      perSystem =
-        { config, pkgs, ... }:
-        {
-          # Format + lint Nix on every commit. `nix develop` once per machine
-          # installs the git pre-commit hook; `nix flake check` runs the same checks.
-          pre-commit.settings.hooks = {
-            nixfmt.enable = true;
-            statix.enable = true;
-            deadnix.enable = true;
-          };
-
-          # `nix fmt`: format every Nix file in the repository with nixfmt
-          formatter = pkgs.nixfmt-tree;
-
-          devShells.default = pkgs.mkShell {
-            shellHook = config.pre-commit.installationScript;
-            buildInputs = config.pre-commit.settings.enabledPackages;
-          };
-        };
     };
 }
