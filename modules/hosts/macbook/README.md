@@ -9,7 +9,7 @@ module; see the [t2linux wiki](https://wiki.t2linux.org/) for background.
 - A USB drive (>2 GB) and a USB-C adapter for it
 - Network during installation: a USB-C Ethernet adapter or USB tethering
   (Wi-Fi needs extra steps on the live system)
-- The `nixos` desktop host, to build the patched kernel ahead of time
+- The `desktop` host, to build the patched kernel ahead of time
 
 ## Step 1: Prepare macOS (before wiping)
 
