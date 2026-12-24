@@ -34,10 +34,10 @@
             };
 
             # Git commit signing (SSH via 1Password); on WSL the signer is the
-            # Windows 1Password executable
+            # Windows 1Password executable, through its wslexe wrapper
             commit.gpgsign = true;
             gpg.format = "ssh";
-            "gpg \"ssh\"".program = if host.wsl.enable then "op-ssh-sign-wsl.exe" else "op-ssh-sign";
+            "gpg \"ssh\"".program = if host.wsl.enable then "op-ssh-sign-wsl" else "op-ssh-sign";
           };
         };
       };

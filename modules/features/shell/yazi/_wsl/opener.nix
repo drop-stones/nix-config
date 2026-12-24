@@ -3,14 +3,14 @@ _: {
   # directory, and nvim and explorer are wslexe wrappers on PATH:
   #
   #   nvim      -> onWindowsFs => Linux nvim on the WSL fs, nvim.exe under /mnt/*
-  #   explorer  -> always      => explorer.exe
+  #   explorer.exe -> always   => explorer.exe
   #
   # edit passes only the basename: wslexe picks the binary by cwd, and the
   # file lives in that same cwd, so the bare name resolves for both the Linux
   # nvim and nvim.exe (whose Windows cwd is the translated /mnt path). This
   # avoids any /mnt branch or wslpath call for editing.
   #
-  # explorer always wants a Windows path, so open/reveal convert with
+  # explorer.exe always wants a Windows path, so open/reveal convert with
   # `wslpath -w` (a WSL-fs path becomes a \\wsl.localhost UNC, which Windows
   # opens fine).
   #
@@ -28,14 +28,14 @@ _: {
       ];
       open = [
         {
-          run = ''explorer "$(wslpath -w "$1")"'';
+          run = ''explorer.exe "$(wslpath -w "$1")"'';
           desc = "Open in default program";
           orphan = true;
         }
       ];
       reveal = [
         {
-          run = ''explorer /select,"$(wslpath -w "$1")"'';
+          run = ''explorer.exe /select,"$(wslpath -w "$1")"'';
           desc = "Reveal";
           orphan = true;
         }

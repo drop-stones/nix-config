@@ -14,7 +14,6 @@
     programs.wslexe = {
       # Windows exe under /mnt/[a-z]/ (fast on Windows drives), Linux elsewhere
       onWindowsFs = [
-        "bat"
         "eza"
         "fd"
         "git"
@@ -23,18 +22,17 @@
         "rg"
       ];
 
-      # Always the Windows exe. `.exe` names are what other tools call
-      # (Claude Code, xdg-open, git's ssh signer); bare names are for typing.
+      # Always the Windows exe. This configuration uses bare names; `.exe`
+      # names are only for programs that call them so: xdg-open and yazi
+      # (explorer.exe, rundll32.exe) and Claude Code (powershell.exe).
       always = [
         "btm"
-        "cmd.exe"
-        "explorer"
+        "cmd"
         "explorer.exe"
         "op"
-        "op-ssh-sign-wsl.exe"
+        "op-ssh-sign-wsl"
         "powershell.exe"
         "pwsh"
-        "pwsh.exe"
         "rundll32.exe"
         "wsl"
       ];

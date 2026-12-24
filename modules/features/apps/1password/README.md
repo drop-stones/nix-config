@@ -14,7 +14,7 @@ and (potentially) the 1Password CLI.
 | `SSH_AUTH_SOCK` / `IdentityAgent` → 1Password agent | [`1password.nix`](./1password.nix) | NixOS |
 | Git commit signing via 1Password SSH key | [`modules/users/drop-stones.nix`](../../../users/drop-stones.nix) | All |
 | WSL: bridge Linux `SSH_AUTH_SOCK` to the Windows 1Password agent (`wsl.ssh-agent`) | [`modules/hosts/wsl/wsl.nix`](../../../hosts/wsl/wsl.nix) | WSL |
-| WSL: expose Windows `op-ssh-sign-wsl.exe` in WSL `PATH` | [`modules/hosts/wsl/wslexe.nix`](../../../hosts/wsl/wslexe.nix) | WSL |
+| WSL: expose Windows `op-ssh-sign-wsl.exe` in WSL `PATH` as `op-ssh-sign-wsl` | [`modules/hosts/wsl/wslexe.nix`](../../../hosts/wsl/wslexe.nix) | WSL |
 
 ## Manual GUI Setup (per device)
 
@@ -42,7 +42,8 @@ Windows-side 1Password:
 - SSH keys live in Windows 1Password and are served by its built-in agent;
   `wsl2-ssh-agent` (NixOS-WSL's `wsl.ssh-agent`) relays Linux openssh's
   `SSH_AUTH_SOCK` to it, so any Linux tool calling `ssh` can use the keys
-- `op-ssh-sign-wsl.exe` (exposed by wslexe) is used for Git commit signing
+- `op-ssh-sign-wsl.exe` (exposed by wslexe as `op-ssh-sign-wsl`) is used for
+  Git commit signing
 
 On the **WSL side**, no extra setup is required after `nixos-rebuild switch`.
 
