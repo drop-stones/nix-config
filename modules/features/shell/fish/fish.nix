@@ -11,10 +11,6 @@
       url = "github:drop-stones/initcache.fish";
       flake = false;
     };
-    wslwrap-fish = {
-      url = "github:drop-stones/wslwrap.fish";
-      flake = false;
-    };
   };
 
   den.aspects.fish =
@@ -29,12 +25,11 @@
             fishPlugins = prev.fishPlugins // {
               betterescape = final.callPackage ./_pkgs/betterescape.nix { src = inputs.betterescape-fish; };
               initcache = final.callPackage ./_pkgs/initcache.nix { src = inputs.initcache-fish; };
-              wslwrap = final.callPackage ./_pkgs/wslwrap.nix { src = inputs.wslwrap-fish; };
             };
           })
         ];
       };
-      # _wsl/: Windows interop (wslwrap, msys2)
+      # _wsl/: Windows interop (msys2, wslexe-aware which)
       homeManager.imports = [
         (inputs.import-tree ./_homeManager)
       ]

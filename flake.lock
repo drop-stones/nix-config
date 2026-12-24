@@ -483,7 +483,6 @@
         "nvim-config": "nvim-config",
         "wallpapers": "wallpapers",
         "wslexe": "wslexe",
-        "wslwrap-fish": "wslwrap-fish",
         "zellij-dispatch-wasm": "zellij-dispatch-wasm",
         "zellij-hud-wasm": "zellij-hud-wasm",
         "zellij-loom-wasm": "zellij-loom-wasm"
@@ -525,22 +524,6 @@
       "original": {
         "owner": "drop-stones",
         "repo": "wslexe",
-        "type": "github"
-      }
-    },
-    "wslwrap-fish": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1780065533,
-        "narHash": "sha256-K4vKbRW02CtR4Tr6bd6i4j/HrjP0UzzDk8GvmPBVXO8=",
-        "owner": "drop-stones",
-        "repo": "wslwrap.fish",
-        "rev": "0e8065352d34f350af2261409b790afcb94ad11a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "drop-stones",
-        "repo": "wslwrap.fish",
         "type": "github"
       }
     },

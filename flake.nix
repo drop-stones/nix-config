@@ -86,10 +86,6 @@
         nixpkgs.follows = "nixpkgs";
       };
     };
-    wslwrap-fish = {
-      url = "github:drop-stones/wslwrap.fish";
-      flake = false;
-    };
     zellij-dispatch-wasm = {
       url = "file+https://github.com/drop-stones/zellij-dispatch/releases/latest/download/zellij-dispatch.wasm";
       flake = false;
