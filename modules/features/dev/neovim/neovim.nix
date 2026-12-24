@@ -4,6 +4,11 @@ let
   src = inputs.nvim-config.outPath;
 in
 {
+  flake-file.inputs.nvim-config = {
+    url = "github:drop-stones/nvim-config";
+    flake = false;
+  };
+
   den.aspects.neovim.homeManager = {
     programs.neovim = {
       enable = true;

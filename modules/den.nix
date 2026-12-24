@@ -5,6 +5,10 @@
 {
   imports = [ inputs.den.flakeModule ];
 
+  # 0.x: minor releases can break, so pin a tag and read the release notes
+  # before bumping.
+  flake-file.inputs.den.url = "github:denful/den/v0.21.0";
+
   den = {
     # Opt out of the pre-2027 transition: user-scope OS content stays off hosts
     migrations.user-host-content.acknowledged = true;

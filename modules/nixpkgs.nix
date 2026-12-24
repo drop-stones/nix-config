@@ -25,4 +25,14 @@
   };
 
   den.schema.host.includes = [ den.aspects.nixpkgs ];
+
+  flake-file.inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs"; # same version with inputs.nixpkgs
+    };
+  };
 }

@@ -1,118 +1,92 @@
+# DO-NOT-EDIT. This file was auto-generated using github:denful/flake-file.
+# Use `nix run .#write-flake` to regenerate it.
 {
   description = "drop-stones' nix configuration for NixOS/WSL2";
 
+  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
+
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-
-    # Flake framework: module system for flake outputs
-    flake-parts = {
-      url = "github:hercules-ci/flake-parts";
-      inputs.nixpkgs-lib.follows = "nixpkgs";
+    betterescape-fish = {
+      url = "github:drop-stones/betterescape.fish";
+      flake = false;
     };
-
-    # den: aspect-oriented host configurations (modules/). 0.x: minor releases
-    # can break, so pin a tag and read the release notes before bumping.
+    claude-plugins-official = {
+      url = "github:anthropics/claude-plugins-official";
+      flake = false;
+    };
     den.url = "github:denful/den/v0.21.0";
-
-    # Loads every module under a directory (used for modules/)
-    import-tree.url = "github:denful/import-tree";
-
-    home-manager = {
-      url = "github:nix-community/home-manager/release-26.11";
-      inputs.nixpkgs.follows = "nixpkgs"; # same version with inputs.nixpkgs
-    };
-
-    # WSL2
-    nixos-wsl = {
-      url = "github:nix-community/NixOS-WSL/release-26.11";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Hardware quirks (Apple T2 for the macbook host)
-    nixos-hardware = {
-      url = "github:NixOS/nixos-hardware";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Declarative disk prtitioning
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # DMS (Dux Modular Shell, formerly DankMaterialShell): desktop shell
-    # for wayland compositors.
-    # Pinned to a release series; bump together with `dms-greeter` below
-    # (dux-greeter has no `stable` branch).
     dms = {
       url = "github:duxlabs-dev/dux-shell/stable-2.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # DMS greeter, split out of the shell in 2.1.
-    # Pinned to the same release series as `dms` above.
     dms-greeter = {
       url = "github:duxlabs-dev/dux-greeter/stable-2.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # fcitx5-hazkey packaged for NixOS
-    nix-hazkey = {
-      url = "github:aster-void/nix-hazkey";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
+    flake-file.url = "github:denful/flake-file";
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs";
     };
-
-    # Declarative Flatpak package management via home-manager
-    nix-flatpak = {
-      url = "github:gmodena/nix-flatpak/?ref=latest";
-    };
-
-    # pre-commit hooks (nixfmt/statix/deadnix) installed via `nix develop`
     git-hooks = {
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # wallpapers
-    wallpapers = {
-      url = "git+ssh://git@github.com/drop-stones/wallpapers";
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    im-switch-wasm = {
+      url = "file+https://github.com/drop-stones/im-switch.zellij/releases/latest/download/im-switch.wasm";
       flake = false;
     };
-
-    # nvim-config
-    nvim-config = {
-      url = "github:drop-stones/nvim-config";
-      flake = false;
-    };
-
-    # Claude Code plugins and skills
-    claude-plugins-official = {
-      url = "github:anthropics/claude-plugins-official";
+    import-tree.url = "github:denful/import-tree";
+    initcache-fish = {
+      url = "github:drop-stones/initcache.fish";
       flake = false;
     };
     mattpocock-skills = {
       url = "github:mattpocock/skills";
       flake = false;
     };
-
-    # fish plugins
-    betterescape-fish = {
-      url = "github:drop-stones/betterescape.fish";
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
+    nix-hazkey = {
+      url = "github:aster-void/nix-hazkey";
+      inputs = {
+        home-manager.follows = "home-manager";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nixos-wsl = {
+      url = "github:nix-community/NixOS-WSL/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nvim-config = {
+      url = "github:drop-stones/nvim-config";
       flake = false;
     };
-    initcache-fish = {
-      url = "github:drop-stones/initcache.fish";
+    wallpapers = {
+      url = "git+ssh://git@github.com/drop-stones/wallpapers";
       flake = false;
     };
     wslwrap-fish = {
       url = "github:drop-stones/wslwrap.fish";
       flake = false;
     };
-
-    # zellij plugins: latest release wasm, loaded from the store. zellij never
-    # re-downloads a cached plugin URL, so `nix flake update` is the update path.
+    zellij-dispatch-wasm = {
+      url = "file+https://github.com/drop-stones/zellij-dispatch/releases/latest/download/zellij-dispatch.wasm";
+      flake = false;
+    };
     zellij-hud-wasm = {
       url = "file+https://github.com/drop-stones/zellij-hud/releases/latest/download/zellij-hud.wasm";
       flake = false;
@@ -121,22 +95,5 @@
       url = "file+https://github.com/drop-stones/zellij-loom/releases/latest/download/zellij-loom.wasm";
       flake = false;
     };
-    im-switch-wasm = {
-      url = "file+https://github.com/drop-stones/im-switch.zellij/releases/latest/download/im-switch.wasm";
-      flake = false;
-    };
-    zellij-dispatch-wasm = {
-      url = "file+https://github.com/drop-stones/zellij-dispatch/releases/latest/download/zellij-dispatch.wasm";
-      flake = false;
-    };
   };
-
-  outputs =
-    inputs:
-    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
-      # nixosConfigurations come from den, dev tooling from devshell.nix (modules/)
-      imports = [ (inputs.import-tree ./modules) ];
-
-      systems = [ "x86_64-linux" ];
-    };
 }

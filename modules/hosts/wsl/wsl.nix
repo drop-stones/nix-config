@@ -6,6 +6,12 @@
   ...
 }:
 {
+  # NixOS-WSL, imported by den's wsl battery
+  flake-file.inputs.nixos-wsl = {
+    url = "github:nix-community/NixOS-WSL/release-26.11";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
   den.hosts.x86_64-linux.wsl = {
     wsl.enable = true;
     users.drop-stones = { };

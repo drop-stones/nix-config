@@ -1,6 +1,12 @@
 # macbook: MacBook Pro 13" 2020 (MacBookPro16,2: Intel, T2)
 { den, inputs, ... }:
 {
+  # Hardware quirks (Apple T2)
+  flake-file.inputs.nixos-hardware = {
+    url = "github:NixOS/nixos-hardware";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
   den.hosts.x86_64-linux.macbook.users.drop-stones = { };
 
   den.aspects.macbook = {

@@ -1,6 +1,22 @@
 # fish: login shell for the user
 { inputs, lib, ... }:
 {
+  # Plugins built in _pkgs/
+  flake-file.inputs = {
+    betterescape-fish = {
+      url = "github:drop-stones/betterescape.fish";
+      flake = false;
+    };
+    initcache-fish = {
+      url = "github:drop-stones/initcache.fish";
+      flake = false;
+    };
+    wslwrap-fish = {
+      url = "github:drop-stones/wslwrap.fish";
+      flake = false;
+    };
+  };
+
   den.aspects.fish =
     { host, ... }:
     {
