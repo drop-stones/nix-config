@@ -16,6 +16,7 @@ Hosts are built with [den](https://den.denful.dev), following the dendritic patt
   - `devshell.nix` - pre-commit hooks, formatter and dev shell
   - `den.nix` - den setup (batteries for every host and user)
   - `nixpkgs.nix` - Package sets for every host (unfree, `pkgs.unstable`, Home Manager using the host's pkgs)
+  - `export.nix` - Exports every aspect as the `nix-config` den namespace (flake output `denful.nix-config`); other flakes build hosts from it, so renaming or restructuring an aspect can break them
   - `hosts/<host>/` - One aspect per host (`<host>.nix`: den host declaration, roles, hardware), plus its install guide
   - `users/` - The user (`den.users` entry and aspect: account, git identity)
   - `roles/` - Role aspects that list the features a kind of host gets (base, bare-metal, workstation, gaming)
