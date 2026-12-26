@@ -79,6 +79,10 @@
       url = "github:drop-stones/nvim-config";
       flake = false;
     };
+    wallpapers = {
+      url = "github:drop-stones/wallpapers";
+      flake = false;
+    };
     wslexe = {
       url = "github:drop-stones/wslexe";
       inputs = {

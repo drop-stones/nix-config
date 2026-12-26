@@ -502,10 +502,27 @@
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nvim-config": "nvim-config",
+        "wallpapers": "wallpapers",
         "wslexe": "wslexe",
         "zellij-dispatch-wasm": "zellij-dispatch-wasm",
         "zellij-hud-wasm": "zellij-hud-wasm",
         "zellij-loom-wasm": "zellij-loom-wasm"
+      }
+    },
+    "wallpapers": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798260314,
+        "narHash": "sha256-lHAK+XvjJ49b5o/WRkSsnpKtVL3YCTRdrTrueNJ1rjk=",
+        "owner": "drop-stones",
+        "repo": "wallpapers",
+        "rev": "9b03d6b267f7f2c73b7a7ce30e83446e4d8ca097",
+        "type": "github"
+      },
+      "original": {
+        "owner": "drop-stones",
+        "repo": "wallpapers",
+        "type": "github"
       }
     },
     "wslexe": {

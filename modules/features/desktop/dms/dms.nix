@@ -15,13 +15,28 @@
       url = "github:duxlabs-dev/dux-greeter/stable-2.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Day and night wallpapers, built into pkgs.wallpapers (_pkgs/)
+    wallpapers = {
+      url = "github:drop-stones/wallpapers";
+      flake = false;
+    };
   };
 
   den.aspects.dms = {
-    nixos.imports = [
-      inputs.dms-greeter.nixosModules.default
-      (inputs.import-tree ./_nixos)
-    ];
+    nixos = {
+      imports = [
+        inputs.dms-greeter.nixosModules.default
+        (inputs.import-tree ./_nixos)
+      ];
+
+      # Used by day-night-wallpaper/ and greeter-wallpaper/
+      nixpkgs.overlays = [
+        (final: _prev: {
+          wallpapers = final.callPackage ./_pkgs/wallpapers.nix { src = inputs.wallpapers; };
+        })
+      ];
+    };
     homeManager.imports = [
       inputs.dms.homeModules.dank-material-shell
       (inputs.import-tree ./_homeManager)
