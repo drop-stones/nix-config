@@ -1,6 +1,5 @@
 _: {
   # Sandbox Bash commands (bubblewrap on Linux) and run them without asking.
-  # On WSL, Windows executables run outside the sandbox: accepted.
   programs.claude-code.settings.sandbox = {
     enabled = true;
     # Defaults to false since v2.1.324; ask rules still win over it
@@ -15,9 +14,10 @@ _: {
     filesystem.allowWrite = [ "~/.cache" ];
 
     network = {
-      # Linux cannot allow sockets by path; needed for the nix daemon,
-      # ssh-agent and WSL interop
-      allowAllUnixSockets = true;
+      # Unix sockets stay closed: D-Bus reaches systemd and the keyring
+      # (gh's token), ssh-agent signs as the user, and WSL runs Windows
+      # executables through one. Commands that need them fail here and
+      # retry outside the sandbox, where the permission rules decide.
       # Keep narrow: a command can send what it reads to any allowed host.
       # Others ask. nix needs none (it runs outside the sandbox).
       allowedDomains = [
