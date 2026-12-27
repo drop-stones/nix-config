@@ -18,6 +18,7 @@
     hyperfine
     jq
     ripgrep
+    television
     yazi
     zellij
     zoxide

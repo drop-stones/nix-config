@@ -14,10 +14,10 @@ lib.mkIf config.programs.fzf.enable {
       }
     ];
 
-    # fzf-fish settings
+    # fzf-fish settings: television binds Ctrl+R
     interactiveShellInit = ''
       fzf_configure_bindings \
-        --history=\cr \
+        --history= \
         --directory= \
         --git_log= \
         --git_status= \
