@@ -44,3 +44,9 @@ ghq get drop-stones/nix-config
 ```
 
 `nh` expects the local checkout at `~/ghq/github.com/drop-stones/nix-config` (see [modules/features/dev/nh/nh.nix](modules/features/dev/nh/nh.nix)).
+
+The configuration disables channels, but the installer leaves root's channels in place, so every switch warns `channels exist, but channels have been disabled`. Remove them once:
+
+```bash
+sudo rm -rf /root/.nix-defexpr/channels /nix/var/nix/profiles/per-user/root/channels*
+```
