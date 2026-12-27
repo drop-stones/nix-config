@@ -34,6 +34,11 @@
       # Touch Bar via tiny-dfr (function/media keys)
       hardware.apple.touchBar.enable = true;
 
+      # Mac keyboard to PC order: Caps Lock acts as Ctrl, and Option/Command
+      # become Super/Alt. niri reads these through systemd-localed.
+      services.xserver.xkb.options = "ctrl:nocaps,altwin:swap_alt_win";
+      console.useXkbConfig = true;
+
       # wpa_supplicant 2.11 breaks Wi-Fi on Broadcom chips
       networking.networkmanager.wifi.backend = "iwd";
 
