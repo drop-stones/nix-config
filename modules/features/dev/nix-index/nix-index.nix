@@ -14,7 +14,7 @@
     programs.nix-index.enable = true;
     programs.nix-index-database.comma.enable = true;
 
-    # pick among several packages with fzf (and its FZF_DEFAULT_OPTS) instead of fzy
-    home.sessionVariables.COMMA_PICKER = "fzf";
+    # pick among several packages with television instead of fzy
+    home.sessionVariables.COMMA_PICKER = "tv";
   };
 }
