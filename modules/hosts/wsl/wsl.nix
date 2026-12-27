@@ -41,13 +41,6 @@
           RestartSec = 1;
         };
 
-        # Linux-side ssh has no known_hosts of its own; non-interactive tools
-        # cannot answer the host key prompt.
-        programs.ssh.knownHosts."github.com" = {
-          hostNames = [ "github.com" ];
-          publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl";
-        };
-
         # The release this machine was first installed with. Never bump it on
         # upgrades: it pins defaults of stateful data, not the package set.
         system.stateVersion = "26.05";
