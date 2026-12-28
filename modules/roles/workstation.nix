@@ -13,6 +13,7 @@
     networkmanager
     bluetooth
     audio
+    power
 
     # apps
     den.aspects."1password"
