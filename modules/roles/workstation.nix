@@ -12,6 +12,7 @@
     xwayland-satellite
     networkmanager
     bluetooth
+    audio
 
     # apps
     den.aspects."1password"
