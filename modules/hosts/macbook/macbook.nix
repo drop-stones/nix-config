@@ -39,6 +39,8 @@
       services.xserver.xkb.options = "ctrl:nocaps,altwin:swap_alt_win";
       console.useXkbConfig = true;
 
+      # Intel thermal management: throttles before the firmware has to
+      services.thermald.enable = true;
       # wpa_supplicant 2.11 breaks Wi-Fi on Broadcom chips
       networking.networkmanager.wifi.backend = "iwd";
 
