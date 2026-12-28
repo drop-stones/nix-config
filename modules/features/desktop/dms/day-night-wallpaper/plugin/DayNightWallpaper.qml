@@ -12,8 +12,10 @@ PluginComponent {
     property string dayFolder: pluginData?.dayFolder || ""
     property string nightFolder: pluginData?.nightFolder || ""
 
-    // gammaState starts as {} until the gamma backend reports its schedule
-    readonly property bool ready: NightModeService.gammaState?.isDay !== undefined
+    // Wait for a computed sunrise/sunset schedule. Until then the backend
+    // reports isDay = true as a placeholder, with the zero time as sunrise;
+    // following it would switch to a day wallpaper and back at night.
+    readonly property bool ready: !!NightModeService.gammaSunriseTime && !NightModeService.gammaSunriseTime.startsWith("0001-")
     readonly property string folder: NightModeService.gammaIsDay ? dayFolder : nightFolder
 
     function apply() {
