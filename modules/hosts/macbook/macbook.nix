@@ -32,7 +32,12 @@
       hardware.apple-t2.firmware.enable = true;
 
       # Touch Bar via tiny-dfr (function/media keys)
-      hardware.apple.touchBar.enable = true;
+      hardware.apple.touchBar = {
+        enable = true;
+        # Show the media keys (brightness, volume, playback); hold Fn for
+        # F1-F12
+        settings.MediaLayerDefault = true;
+      };
 
       # Mac keyboard to PC order: Caps Lock acts as Ctrl, and Option/Command
       # become Super/Alt. niri reads these through systemd-localed.
