@@ -48,5 +48,17 @@
       # upgrades: it pins defaults of stateful data, not the package set.
       system.stateVersion = "26.05";
     };
+
+    homeManager =
+      { lib, ... }:
+      {
+        # Small screen: open new windows as full-width columns; Mod+F
+        # restores the default column width
+        xdg.configFile."niri/config.kdl".text = lib.mkAfter ''
+          window-rule {
+              open-maximized true
+          }
+        '';
+      };
   };
 }
