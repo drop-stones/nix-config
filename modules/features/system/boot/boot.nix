@@ -5,6 +5,10 @@
     {
       boot = {
         loader = {
+          # Boot the latest generation without showing the menu; hold Space
+          # while booting (or `systemctl reboot --boot-loader-menu=10`) to
+          # pick an older one
+          timeout = 0;
           # systemd-boot: An easy-to-configure UEFI boot manager
           systemd-boot = {
             enable = true;
