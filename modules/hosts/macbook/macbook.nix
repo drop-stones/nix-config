@@ -50,7 +50,7 @@
     };
 
     homeManager =
-      { lib, ... }:
+      { lib, options, ... }:
       {
         # Small screen: open new windows as full-width columns; Mod+F
         # restores the default column width
@@ -59,6 +59,25 @@
               open-maximized true
           }
         '';
+
+        # tiny-dfr dims the Touch Bar when idle and lights it up again on
+        # input, and DMS shows its brightness OSD for any backlight that
+        # changes. Hide the Touch Bar backlight from DMS; tiny-dfr already
+        # follows the screen brightness.
+        programs.dank-material-shell.package =
+          options.programs.dank-material-shell.package.default.overrideAttrs
+            (old: {
+              postInstall = old.postInstall + ''
+                substituteInPlace $out/share/quickshell/dms/Services/BrightnessService.qml \
+                  --replace-fail \
+                    'if (device.class === "leds") {' \
+                    'if (device.class === "leds" || device.id === "backlight:appletb_backlight") {' \
+                  --replace-fail \
+                    'const newMaxCache = Object.assign({}, deviceMaxCache);' \
+                    'state = Object.assign({}, state, { "devices": state.devices.filter(d => d.id !== "backlight:appletb_backlight") });
+                const newMaxCache = Object.assign({}, deviceMaxCache);'
+              '';
+            });
       };
   };
 }
