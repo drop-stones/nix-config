@@ -1,4 +1,4 @@
-# Greeter wallpaper from pkgs.wallpapers (../_pkgs/), by time of day
+# Greeter wallpaper from pkgs.wallpapers, by season and time of day
 _: {
   den.aspects.dms.nixos =
     { pkgs, ... }:
@@ -22,15 +22,14 @@ _: {
         wantedBy = [ "greetd.service" ];
         path = with pkgs; [
           coreutils
-          fd
+          pick-wallpaper
         ];
         serviceConfig = {
           Type = "oneshot";
           ExecStart = "${pkgs.fish}/bin/fish --no-config ${greeterWallpaperScript}/bin/dms-greeter-wallpaper";
         };
         environment = {
-          DAY_DIR = "${pkgs.wallpapers}/day";
-          NIGHT_DIR = "${pkgs.wallpapers}/night";
+          WALLPAPER_DIR = pkgs.wallpapers;
           OUTPUT_FILE = greeterSessionFile;
         };
       };

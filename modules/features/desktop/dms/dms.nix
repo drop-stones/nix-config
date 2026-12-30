@@ -16,10 +16,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Day and night wallpapers, built into pkgs.wallpapers (_pkgs/)
+    # Wallpapers by season and time of day (pkgs.wallpapers) and the command
+    # that chooses the one to show (pkgs.pick-wallpaper)
     wallpapers = {
       url = "github:drop-stones/wallpapers";
-      flake = false;
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -31,11 +32,7 @@
       ];
 
       # Used by day-night-wallpaper/ and greeter-wallpaper/
-      nixpkgs.overlays = [
-        (final: _prev: {
-          wallpapers = final.callPackage ./_pkgs/wallpapers.nix { src = inputs.wallpapers; };
-        })
-      ];
+      nixpkgs.overlays = [ inputs.wallpapers.overlays.default ];
     };
     homeManager.imports = [
       inputs.dms.homeModules.dank-material-shell

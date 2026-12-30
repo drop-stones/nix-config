@@ -81,7 +81,7 @@
     };
     wallpapers = {
       url = "github:drop-stones/wallpapers";
-      flake = false;
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     wslexe = {
       url = "github:drop-stones/wslexe";

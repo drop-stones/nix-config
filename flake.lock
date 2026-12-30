@@ -504,13 +504,17 @@
       }
     },
     "wallpapers": {
-      "flake": false,
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
       "locked": {
-        "lastModified": 1798260314,
-        "narHash": "sha256-lHAK+XvjJ49b5o/WRkSsnpKtVL3YCTRdrTrueNJ1rjk=",
+        "lastModified": 1798637026,
+        "narHash": "sha256-CDoca+kYxBzIECH3RQjK7S++IG6QwBLz5LnwDsj/1xQ=",
         "owner": "drop-stones",
         "repo": "wallpapers",
-        "rev": "9b03d6b267f7f2c73b7a7ce30e83446e4d8ca097",
+        "rev": "fd6b249b4e6d58a8ad8909cb169b34d0df669a4b",
         "type": "github"
       },
       "original": {

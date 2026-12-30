@@ -1,30 +1,35 @@
-# Desktop wallpapers from pkgs.wallpapers (../_pkgs/), by time of day
+# Desktop wallpapers from pkgs.wallpapers, by season and time of day
 _: {
   den.aspects.dms.homeManager =
-    { config, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       # Link the wallpapers to a stable path so DMS never keeps pointing at a
       # store path that a flake update and GC have removed.
-      root = "${config.xdg.dataHome}/wallpapers";
+      wallpaperRoot = "${config.xdg.dataHome}/wallpapers";
     in
     {
       xdg.dataFile."wallpapers".source = pkgs.wallpapers;
 
       programs.dank-material-shell = {
-        # Switches between the day/ and night/ folders at sunrise and sunset.
+        # Asks pick-wallpaper (from the wallpapers flake) which one to show.
         plugins.dayNightWallpaper = {
           src = ./plugin;
           settings = {
-            dayFolder = "${root}/day";
-            nightFolder = "${root}/night";
+            inherit wallpaperRoot;
+            pickCommand = lib.getExe pkgs.pick-wallpaper;
           };
         };
 
-        # Within the current folder, pick a random wallpaper every hour.
+        # The plugin changes the wallpaper; DMS only does so for its "next"
+        # action, which picks a random one from the current folder.
         session = {
-          wallpaperCyclingEnabled = true;
+          wallpaperCyclingEnabled = false;
           wallpaperCyclingRandom = true;
-          wallpaperCyclingInterval = 60 * 60;
         };
       };
     };
