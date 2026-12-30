@@ -136,6 +136,7 @@ let
       budgie-piazza-gae-aulenti = "${budgie}/piazza-gae-aulenti.jxl";
       budgie-roman-colosseum = "${budgie}/roman-colosseum.jxl";
       budgie-tea-gardens = "${budgie}/tea-gardens.jxl";
+      kde-fallen-leaf = "${kde}/FallenLeaf/contents/images/2560x1600.jpg";
       kde-mountain = "${kde}/Mountain/contents/images/5120x2880.png";
       pop-grand-canyon = "${pop}/jad-limcaco-183877.jpg";
       pop-sand-dunes = "${pop}/jared-evans-119758.jpg";
@@ -163,6 +164,7 @@ let
       lomiri-kleiber = "${lomiri-wp}/Kleiber_by_Lukas_Baubkus.jpg";
       fedora-old-wood = "${fedora}/old-wood.png";
       nixos-binary-white = "${nixos "binary-white"}/4096x4096.png";
+      ubuntu-oriole = "${ubuntu.oracular}/Oriole_by_Julian_Tomasini.jpg";
       ubuntu-origin-of-nature = "${ubuntu.eoan}/Origin_of_nature_by_Julian_Tomasini.jpg";
       ubuntu-beijing-park-burial-path = "${ubuntu.eoan}/Beijling_park_burial_path_by_Mattias_Andersson.jpg";
       ubuntu-more-kamikochi = "${ubuntu.artful}/More_Kamikochi_by_mendhak.jpg";
