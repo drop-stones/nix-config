@@ -15,6 +15,11 @@
   fedora-backgrounds,
   cosmic-wallpapers,
   system76-wallpapers,
+  pop-hp-wallpapers,
+  gnome-backgrounds,
+  lomiri,
+  adapta-backgrounds,
+  nixos-artwork,
 }:
 let
   # Mostly Unsplash photos; nixpkgs lists the package as public domain
@@ -25,6 +30,13 @@ let
   fedora = "${fedora-backgrounds.f32}/share/backgrounds/f32/extras"; # CC BY-SA 4.0
   cosmic = "${cosmic-wallpapers}/share/backgrounds/cosmic"; # NASA / ESA images
   system76 = "${system76-wallpapers}/share/backgrounds/system76"; # CC BY-SA 4.0
+  pop-hp = "${pop-hp-wallpapers}/share/backgrounds/pop-hp"; # CC BY-SA 4.0
+  gnome = "${gnome-backgrounds}/share/backgrounds/gnome"; # CC BY-SA 3.0
+  lomiri-wp = "${lomiri.lomiri-wallpapers}/share/wallpapers"; # CC BY-SA 3.0
+  adapta = "${adapta-backgrounds}/share/backgrounds/adapta"; # CC BY-SA 4.0 / GPL 2.0
+  fedora33 = "${fedora-backgrounds.f33}/share/backgrounds/f33/default"; # CC BY-SA 4.0
+  # nixos-artwork: CC BY-SA 4.0
+  nixos = name: "${nixos-artwork.wallpapers.${name}}/share/wallpapers/${name}/contents/images";
 
   # <time> = { <file name without extension> = <source image>; }
   packaged = {
@@ -71,6 +83,34 @@ let
       fedora-snowfield-golden-hour = "${fedora}/snowfield-and-golden-hour.jpg";
       fedora-white-mountains = "${fedora}/the-white-mountains-nh.png";
       system76-old-man-smoked-his-pipe = "${system76}/System76-Old_Man_Smoked_His_Pipe-by_Ian_Hex_of_LightSweep.jpg";
+      gnome-curvy = "${gnome}/curvy-d.jxl";
+      kde-altai = "${kde}/Altai/contents/images/5120x2880.png";
+      kde-kay = "${kde}/Kay/contents/images_dark/5120x2880.png";
+      elementary-viktor-forgacs = "${elementary}/Viktor Forgacs.jpg";
+      budgie-waves-midnight = "${budgie}/waves-midnight.jxl";
+      budgie-saturnian-profile = "${budgie}/saturnian-profile.jxl";
+      budgie-abstract-spiral = "${budgie}/abstract-spiral.jxl";
+      pop-radio-telescope = "${pop}/galen-crout-175291.jpg";
+      pop-moon = "${pop}/tim-mccartney-39907.jpg";
+      pop-spacex-dragon = "${pop}/spacex-81773.jpg";
+      pop-wire-polyhedra = "${pop}/sebastien-gabriel-232361.jpg";
+      pop-lunar-surface = "${pop}/nasa-45068.jpg";
+      pop-carina-nebula = "${pop}/nasa-89127.jpg";
+      pop-jellyfish = "${pop}/ng-32703.jpg";
+      pop-fractal-mountains = "${pop}/kate-hazen-fractal-mountains.png";
+      pop-bubble-nebula = "${pop}/nasa-89125.jpg";
+      pop-hp-digital-planet = "${pop-hp}/digital-planet-navy.png";
+      pop-hp-tesseract = "${pop-hp}/tesseract-navy.png";
+      pop-hp-particle-field = "${pop-hp}/particle-field-navy+teal.png";
+      cosmic-otherworldly-earth = "${cosmic}/otherworldly_earth_nasa_ISS064-E-29444.jpg";
+      cosmic-webb-inspired = "${cosmic}/webb-inspired-wallpaper-system76.jpg";
+      cosmic-phytoplankton-bloom = "${cosmic}/phytoplankton_bloom_nasa_oli2_20240121.jpg";
+      lomiri-kleiber = "${lomiri-wp}/Kleiber_by_Lukas_Baubkus.jpg";
+      adapta-tealized = "${adapta}/tealized.jpg";
+      fedora-old-wood = "${fedora}/old-wood.png";
+      nixos-binary-black = "${nixos "binary-black"}/nix-wallpaper-binary-black.png";
+      nixos-binary-white = "${nixos "binary-white"}/4096x4096.png";
+      nixos-gear = "${nixos "gear"}/nix-wallpaper-gear.png";
     };
     night = {
       budgie-singaporean-cityscape = "${budgie}/singaporean-cityscape.jxl";
@@ -84,6 +124,11 @@ let
       cosmic-tarantula-nebula = "${cosmic}/tarantula_nebula_nasa_PIA23646.jpg";
       fedora-night-sky = "${fedora}/night-sky.jpg";
       fedora-scituate-lighthouse = "${fedora}/scituate-lighthouse.png";
+      pop-bridge-lights = "${pop}/tony-webster-97532.jpg";
+      lomiri-infinite-sea = "${lomiri-wp}/Infinite-Sea_by_Aury88.jpg";
+      adapta-tri-fadeno = "${adapta}/tri-fadeno.jpg";
+      fedora-f33-night = "${fedora33}/f33-04-night.png";
+      nixos-binary-blue = "${nixos "binary-blue"}/4096x4096.png";
     };
   };
 
