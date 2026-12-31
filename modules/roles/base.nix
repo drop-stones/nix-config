@@ -38,7 +38,6 @@
     ssh
     tree-sitter
     unzip
-    vhs
 
     # lang
     cpp
