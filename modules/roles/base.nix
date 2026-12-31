@@ -14,7 +14,6 @@
     eza
     fd
     fzf
-    hyperfine
     jq
     ripgrep
     television
