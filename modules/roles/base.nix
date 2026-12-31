@@ -28,7 +28,6 @@
     git
     github-cli
     just
-    lazydocker
     lazygit
     neovim
     nh
