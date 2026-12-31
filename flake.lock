@@ -510,11 +510,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798637026,
-        "narHash": "sha256-CDoca+kYxBzIECH3RQjK7S++IG6QwBLz5LnwDsj/1xQ=",
+        "lastModified": 1798684242,
+        "narHash": "sha256-ykqfwVLauL3h147z5+7rDgfJP7e4R92mLgX1PyT8AOI=",
         "owner": "drop-stones",
         "repo": "wallpapers",
-        "rev": "fd6b249b4e6d58a8ad8909cb169b34d0df669a4b",
+        "rev": "601a50517f025a7b6d883f1e274d32ba82ab61e3",
         "type": "github"
       },
       "original": {
