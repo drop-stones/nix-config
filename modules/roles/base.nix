@@ -33,7 +33,6 @@
     nh
     nix-index
     nix-ld
-    podman
     ssh
     tree-sitter
     unzip
