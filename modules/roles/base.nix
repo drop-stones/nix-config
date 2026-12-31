@@ -12,7 +12,6 @@
     bottom
     dust
     eza
-    fastfetch
     fd
     fzf
     hyperfine
