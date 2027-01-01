@@ -10,7 +10,6 @@
     fish
     bat
     bottom
-    dust
     eza
     fd
     fzf
