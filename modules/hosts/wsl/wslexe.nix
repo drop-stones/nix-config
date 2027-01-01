@@ -23,7 +23,7 @@
       ];
 
       # Always the Windows exe. This configuration uses bare names; `.exe`
-      # names are only for programs that call them so: xdg-open and yazi
+      # names are only for programs that call them so: xdg-open
       # (explorer.exe, rundll32.exe) and Claude Code (powershell.exe).
       always = [
         "btm"
@@ -40,6 +40,10 @@
       options = {
         fd.extraWindowsArgs = [ "--path-separator=/" ];
         rg.readsStdinWhenPiped = true;
+        # Programs such as yazi pass absolute Linux paths to $EDITOR
+        nvim.convertPaths = true;
+        # It returns an error even on success, which xdg-open would pass on
+        "explorer.exe".ignoreExitStatus = true;
       };
     };
   };
