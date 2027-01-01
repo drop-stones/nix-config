@@ -10,7 +10,8 @@
   # images, so the image/video/pdf stack is intentionally omitted):
   #   file  = MIME detection
   #   p7zip = list archive contents
-  # fd / rg / fzf / zoxide are already installed and used for navigation/search.
+  # fd / rg / zoxide are already installed and used for navigation/search, and
+  # the yazi package bundles fzf for its `z` and `Z` keys.
   home.packages = with pkgs; [
     file
     p7zip

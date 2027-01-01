@@ -12,7 +12,6 @@
     bottom
     eza
     fd
-    fzf
     jq
     ripgrep
     television
