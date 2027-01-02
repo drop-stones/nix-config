@@ -6,22 +6,6 @@ local NARROW = 120 -- below this many columns the preview goes under the list
 
 local M = { ROWS = 200 } -- items drawn
 
--- The theme's colors, or those in the [picker] section of theme.toml
-function M.styles()
-	local custom = th.picker or {}
-	local selected = th.spot.tbl_cell:raw().bg
-	return {
-		border = custom.border or th.input.border,
-		title = custom.title or th.pick.active,
-		prompt = custom.prompt or th.pick.active,
-		input = custom.input or th.input.value,
-		count = custom.count or ui.Style():dim(),
-		dir = custom.dir or ui.Style():dim(),
-		match = custom.match or th.pick.active,
-		selected = custom.selected or (selected and ui.Style():bg(selected) or ui.Style():reverse()),
-	}
-end
-
 -- Where the popup goes in the terminal, and whether it is too narrow for two columns
 function M.layout(area, width, height)
 	local w, h = math.floor(area.w * width), math.floor(area.h * height)
@@ -83,7 +67,7 @@ function M.draw(picker)
 		ui.Clear(a),
 		box(prompt, picker.source.title, style),
 		ui.Line({ ui.Span("> "):style(style.prompt) }):area(ui.Rect { x = a.x + 1, y = a.y + 1, w = 2, h = 1 }),
-		picker.input:area(ui.Rect { x = a.x + 3, y = a.y + 1, w = w - 5 - #count, h = 1 }):focus(true),
+		picker.input.element:area(ui.Rect { x = a.x + 3, y = a.y + 1, w = w - 5 - #count, h = 1 }):focus(true),
 		ui.Line({ ui.Span(count):style(style.count) })
 			:area(ui.Rect { x = a.x + w - 1 - #count, y = a.y + 1, w = #count, h = 1 }),
 		box(list, "Results", style),
@@ -98,4 +82,4 @@ function M.draw(picker)
 	}
 end
 
-return { view = M } -- in a table for the same reason as the matcher
+return { view = M }

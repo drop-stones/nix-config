@@ -1,6 +1,6 @@
--- Runs a source's commands: its items, and the preview of one.
+-- The items of a source.
 
-local presets = require(".presets")
+local transforms = require(".source-transforms").transforms
 
 local LIMIT = 100000 -- items read from a finder
 local LIMIT_LIVE = 200 -- the same for a live one, which runs on every key
@@ -34,7 +34,7 @@ end
 local function to_items(source, output)
 	local transform = source.transform
 	if type(transform) == "string" then
-		transform = presets.transforms[transform]
+		transform = transforms[transform]
 	end
 
 	local items = {}
@@ -63,8 +63,8 @@ local function to_items(source, output)
 	return items
 end
 
--- The items of a source, and an error to show. Like `preview`, it runs commands,
--- so it has to be called from ya.async().
+-- The items, and an error to show. Runs a command, so it has to be called from
+-- ya.async().
 function M.find(source, ctx)
 	if source.live and ctx.query == "" then
 		return {}
@@ -80,14 +80,4 @@ function M.find(source, ctx)
 	return to_items(source, stdout)
 end
 
-function M.preview(source, item, ctx)
-	local script = source.preview
-	if type(script) == "function" then
-		return script(item, ctx) or ""
-	elseif not script and not item.file then
-		return ""
-	end
-	return (sh(script or presets.scripts.preview, ctx.cwd, item.file or item.text, item.line and tostring(item.line)))
-end
-
-return { finder = M } -- in a table for the same reason as the matcher
+return { finder = M }

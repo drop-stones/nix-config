@@ -126,6 +126,4 @@ function M.hits(item, words)
 	return hits
 end
 
--- In a table, since yazi wraps the functions of a required module itself to be
--- async, and the picker calls these from sync code
 return { matcher = M }
