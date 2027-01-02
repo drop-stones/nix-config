@@ -24,8 +24,6 @@
               bat
               eza
               fd
-              ghq
-              git
               ripgrep
               zoxide
             ]);

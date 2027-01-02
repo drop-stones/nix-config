@@ -5,6 +5,7 @@ import os
 import pty
 import re
 import select
+import shutil
 import struct
 import subprocess
 import tempfile
@@ -14,7 +15,7 @@ from pathlib import Path
 
 import pyte
 
-COLUMNS, LINES = 130, 30
+LINES = 30
 DOWN, UP, ENTER, CTRL_C = "\x1b[B", "\x1b[A", "\r", "\x03"
 
 home = Path(tempfile.mkdtemp()).resolve()
@@ -27,6 +28,7 @@ def setup():
         "alpha/beta.txt": "one\ntwo\nneedle here\n",
         "beta/other.txt": "needle there\n",
         "it's odd/a b.txt": "odd\n",
+        "gamma/long_name.txt": "gamma\n",
     }.items():
         path = work / name
         path.parent.mkdir(parents=True)
@@ -39,29 +41,48 @@ def setup():
     os.environ.update(
         HOME=str(home),
         XDG_STATE_HOME=str(home / "state"),
-        GHQ_ROOT=str(home / "ghq"),
         EDITOR=str(editor),
         SHELL="/bin/sh",
         TERM="xterm-256color",
     )
-    subprocess.run(["git", "init", "-q", home / "ghq/host/me/repo"], check=True)
+    (home / "ghq/host/me/repo").mkdir(parents=True)
     # The most used first: the exact name `ghq` is the least used
-    for count, name in (4, "ghq/host/me"), (2, "ghq/host"), (1, "ghq"):
+    for count, name in (
+        (8, "ghq/host/me/repo"),
+        (4, "ghq/host/me"),
+        (2, "ghq/host"),
+        (1, "ghq"),
+    ):
         for _ in range(count):
             subprocess.run(["zoxide", "add", home / name], check=True)
 
 
+def custom_config(init, keys):
+    """A copy of the configuration with another init.lua and more keys."""
+    config = Path(tempfile.mkdtemp()) / "yazi"
+    shutil.copytree(os.environ["YAZI_CONFIG_HOME"], config)
+    for path in [config, *config.rglob("*")]:
+        path.chmod(0o755)
+    (config / "init.lua").write_text(init)
+    with (config / "keymap.toml").open("a") as file:
+        for on, run in keys.items():
+            file.write(f'\n[[mgr.prepend_keymap]]\non = "{on}"\nrun = "{run}"\n')
+    return config
+
+
 class Yazi:
-    def __init__(self):
-        self.screen = pyte.Screen(COLUMNS, LINES)
+    def __init__(self, columns=130, config=None):
+        self.screen = pyte.Screen(columns, LINES)
         self.stream = pyte.ByteStream(self.screen)
         self.raw = b""
         pid, self.fd = pty.fork()
         if pid == 0:
             time.sleep(0.2)  # until the window size is set
             os.chdir(work)
+            if config:
+                os.environ["YAZI_CONFIG_HOME"] = str(config)
             os.execvp("yazi", ["yazi"])
-        fcntl.ioctl(self.fd, termios.TIOCSWINSZ, struct.pack("HHHH", LINES, COLUMNS, 0, 0))
+        fcntl.ioctl(self.fd, termios.TIOCSWINSZ, struct.pack("HHHH", LINES, columns, 0, 0))
         self.wait("NOR")
 
     def read(self, seconds):
@@ -88,6 +109,15 @@ class Yazi:
             os.write(self.fd, key.encode())
             self.read(0.3)
 
+    def selected(self, text):
+        """Wait until this is the selected item, whose line starts with `> <icon>`."""
+        end = time.time() + 20
+        while time.time() < end:
+            self.read(0.1)
+            if re.search(rf"│> (\S\s+)?{re.escape(text)} *│", self.text()):
+                return
+        raise AssertionError(f"expected {text} to be selected on:\n{self.text()}")
+
     def wait(self, *texts, gone=()):
         end = time.time() + 20
         while time.time() < end:
@@ -101,9 +131,11 @@ def test_files():
     yazi = Yazi()
     yazi.press("z", "beta")
     # beta.txt is listed before other.txt, whose directory matches
-    yazi.wait("Files", "> beta", "1 / 2", "> alpha/beta.txt", "needle here")
+    yazi.wait("Files", "> beta", "1 / 2", "needle here")
+    yazi.selected("alpha/beta.txt")
     yazi.press(DOWN)
-    yazi.wait("2 / 2", "> beta/other.txt", "needle there")
+    yazi.wait("2 / 2", "needle there")
+    yazi.selected("beta/other.txt")
     # Leaving insert mode to move would make the cursor blink as a block
     assert b"\x1b[2 q" not in yazi.raw, "the input left insert mode"
     yazi.press(UP, ENTER)
@@ -119,9 +151,10 @@ def test_odd_name():
 def test_exact_directory_first():
     yazi = Yazi()
     yazi.press("Z")
-    yazi.wait("Directories", "> ~/ghq/host/me ", "~/ghq/host/me/repo")
+    yazi.wait("Zoxide", "1 / 4")
+    yazi.selected("~/ghq/host/me/repo")
     yazi.press("ghq")
-    yazi.wait("> ~/ghq ")
+    yazi.selected("~/ghq")
 
 
 def test_keys_in_one_go():
@@ -133,7 +166,8 @@ def test_keys_in_one_go():
 def test_text():
     yazi = Yazi()
     yazi.press("S", "needle here")
-    yazi.wait("Text", "> alpha/beta.txt:3:needle here", "1 / 1")
+    yazi.wait("Text", "1 / 1")
+    yazi.selected("alpha/beta.txt:3:needle here")
     yazi.press(ENTER)
     end = time.time() + 20
     while not opened.exists() and time.time() < end:
@@ -141,12 +175,97 @@ def test_text():
     assert opened.read_text() == "+3 alpha/beta.txt\n"
 
 
+def test_fuzzy_last():
+    yazi = Yazi()
+    yazi.press("z", "gmln")
+    yazi.wait("1 / 1")
+    yazi.selected("gamma/long_name.txt")
+
+
+def test_narrow():
+    yazi = Yazi(columns=90)
+    yazi.press("z", "beta")
+    yazi.wait("needle here")
+    rows = yazi.screen.display
+    results = next(i for i, row in enumerate(rows) if "Results" in row)
+    preview = next(i for i, row in enumerate(rows) if "needle here" in row)
+    assert preview > results + 5, f"the preview is not under the list:\n{yazi.text()}"
+
+
+def test_arrows_elsewhere():
+    """The picker's arrow keys are gone when it closes."""
+    yazi = Yazi()
+    yazi.press("z", CTRL_C, ";", "true", ENTER, ";", UP)
+    yazi.wait("Shell", "true")
+
+
+def test_background_task():
+    """Keys go to the popup, not to the files, while a task reports progress."""
+    yazi = Yazi()
+    for _ in range(3):
+        yazi.press(";", "sleep 1", ENTER)
+    yazi.press("z")
+    for _ in range(12):
+        yazi.press("d")
+    yazi.wait("> dddddddddddd", "0 / 0")
+
+
+def test_custom_source():
+    picked = home / "picked"
+    config = custom_config(
+        f"""
+        require("picker"):setup {{
+            width = 0.5,
+            sources = {{
+                files = {{ finder = "echo only.txt" }},
+                colors = {{
+                    finder = "printf 'red\\ngreen\\n'",
+                    preview = 'echo "preview of $1"',
+                    confirm = function(item, ctx)
+                        Command("sh"):arg({{ "-c", 'echo "$1" > {picked}', "sh", item.text }}):output()
+                    end,
+                }},
+                made = {{
+                    finder = function(ctx) return {{ "x1", {{ text = "x2" }}, "skip" }} end,
+                    transform = function(line) return line ~= "skip" and {{ text = line .. "!" }} or nil end,
+                }},
+                broken = {{ finder = "no-such-command" }},
+            }},
+        }}
+        """,
+        {
+            "C": "plugin picker colors",
+            "M": "plugin picker made",
+            "B": "plugin picker broken",
+            "N": "plugin picker nothing",
+        },
+    )
+
+    yazi = Yazi(config=config)
+    yazi.press("z")
+    yazi.wait("Files", "1 / 1")
+    yazi.selected("only.txt")  # still read as a file, with its icon
+    yazi.press(CTRL_C, "C", "gre")
+    yazi.wait("colors", "preview of green")
+    yazi.press(ENTER)
+    yazi.wait("NOR", gone=["Results"])
+    yazi.press("M")
+    yazi.wait("1 / 2", "x1!", "x2")
+    yazi.press(CTRL_C, "B")
+    yazi.wait("not found")
+    yazi.press("still here")  # a notification does not take the focus
+    yazi.wait("> still here")
+    yazi.press(CTRL_C, "N")
+    yazi.wait("No source named")
+    assert picked.read_text() == "green\n"
+
+
 def test_cancel():
     yazi = Yazi()
     yazi.press("z", "beta", CTRL_C)
     yazi.wait("NOR", gone=["Results"])
     yazi.press("z")
-    yazi.wait("Results", "1 / 3")
+    yazi.wait("Results", "1 / 4")
 
 
 setup()
